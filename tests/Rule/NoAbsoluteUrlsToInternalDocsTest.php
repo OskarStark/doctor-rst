@@ -30,7 +30,8 @@ final class NoAbsoluteUrlsToInternalDocsTest extends UnitTestCase
             'https://symfony.com/doc/',
         ],
         'allowed_urls' => [
-            'https://symfony.com/doc/current/bundles/',
+            'https://symfony.com/doc/*/bundles/*Bundle/',
+            'https://symfony.com/doc/*/cloud/',
         ],
     ];
 
@@ -61,6 +62,8 @@ final class NoAbsoluteUrlsToInternalDocsTest extends UnitTestCase
             '.. _`Symfony`: https://symfony.com',
             '.. _`Symfony blog`: https://symfony.com/blog/',
             '.. _`FOSRestBundle`: https://symfony.com/doc/current/bundles/FOSRestBundle/index.html',
+            '.. _`DoctrineMongoDBBundle`: https://symfony.com/doc/master/bundles/DoctrineMongoDBBundle/config.html',
+            '.. _`utilities to manage env vars`: https://symfony.com/doc/current/cloud/env.html',
             'see `the FOSRestBundle docs <https://symfony.com/doc/current/bundles/FOSRestBundle/index.html>`_',
             'see `DOCtor-RST <https://github.com/OskarStark/DOCtor-RST>`_',
             'the url https://symfony.com/doc/current/index.html as plain text',
@@ -80,6 +83,9 @@ final class NoAbsoluteUrlsToInternalDocsTest extends UnitTestCase
     public static function invalidProvider(): iterable
     {
         $invalidCases = [
+            '.. _`Deploying to Production`: https://symfony.com/doc/current/messenger.html#deploying-to-production' => 'https://symfony.com/doc/current/messenger.html#deploying-to-production',
+            '.. _`Stimulus`: https://symfony.com/doc/current/frontend/encore/simple-example.html#stimulus-symfony-ux' => 'https://symfony.com/doc/current/frontend/encore/simple-example.html#stimulus-symfony-ux',
+            '.. _`bundles best practices`: https://symfony.com/doc/current/bundles/best_practices.html' => 'https://symfony.com/doc/current/bundles/best_practices.html',
             '.. _value resolvers: https://symfony.com/doc/current/controller/value_resolver.html' => 'https://symfony.com/doc/current/controller/value_resolver.html',
             '.. _`value resolvers`: https://symfony.com/doc/current/controller/value_resolver.html' => 'https://symfony.com/doc/current/controller/value_resolver.html',
             '    .. _`value resolvers`: https://symfony.com/doc/7.4/controller/value_resolver.html' => 'https://symfony.com/doc/7.4/controller/value_resolver.html',

@@ -25,7 +25,7 @@ use App\Value\Violation;
 use App\Value\ViolationInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-#[Description('Ensure absolute urls pointing to the documentation itself are not used, use :ref: or :doc: instead. Configure the url prefixes of the documentation with "urls" and exceptions (e.g. third-party docs hosted on the same domain) with "allowed_urls".')]
+#[Description('Ensure absolute urls pointing to the documentation itself are not used, use :ref: or :doc: instead. Configure the url prefixes of the documentation with "urls" and exceptions (e.g. third-party docs hosted on the same domain) with "allowed_urls". Both accept "*" as a wildcard for a single path segment, e.g. "https://symfony.com/doc/*/bundles/*Bundle/".')]
 #[InvalidExample('.. _`value resolvers`: https://symfony.com/doc/current/controller/value_resolver.html')]
 #[ValidExample(':ref:`value resolvers <managing-value-resolvers>`')]
 final class NoAbsoluteUrlsToInternalDocs extends AbstractRule implements Configurable, LineContentRule
@@ -117,12 +117,23 @@ final class NoAbsoluteUrlsToInternalDocs extends AbstractRule implements Configu
 
     private function isInternal(string $url): bool
     {
-        foreach ($this->allowedUrls as $allowedUrl) {
-            if (str_starts_with($url, $allowedUrl)) {
-                return false;
-            }
+        if (array_any($this->allowedUrls, static fn (string $allowedUrl): bool => self::startsWith($url, $allowedUrl))) {
+            return false;
         }
 
-        return array_any($this->urls, static fn (string $internalUrl): bool => str_starts_with($url, $internalUrl));
+        return array_any($this->urls, static fn (string $internalUrl): bool => self::startsWith($url, $internalUrl));
+    }
+
+    // The prefix may contain "*" as a wildcard for a single path segment,
+    // e.g. "https://symfony.com/doc/*/bundles/*Bundle/".
+    private static function startsWith(string $url, string $prefix): bool
+    {
+        if (!str_contains($prefix, '*')) {
+            return str_starts_with($url, $prefix);
+        }
+
+        $pattern = str_replace('\*', '[^/]*', preg_quote($prefix, '#'));
+
+        return 1 === preg_match('#^'.$pattern.'#', $url);
     }
 }
