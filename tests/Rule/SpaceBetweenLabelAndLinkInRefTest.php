@@ -53,5 +53,25 @@ final class SpaceBetweenLabelAndLinkInRefTest extends UnitTestCase
             NullViolation::create(),
             new RstSample(':ref:`receiving them via a worker <messenger-worker>`'),
         ];
+
+        yield 'inline literal with angle brackets after the role' => [
+            NullViolation::create(),
+            new RstSample("If you're using :ref:`Stimulus <encore-stimulus-symfony-ux>`, wrap everything in a ``<div>``:"),
+        ];
+
+        yield 'two roles in one line' => [
+            NullViolation::create(),
+            new RstSample('see :ref:`workers <messenger-worker>` and :ref:`routing <messenger-routing>`'),
+        ];
+
+        yield 'second role in one line is invalid' => [
+            Violation::from(
+                'Please add a space between "routing" and "<messenger-routing>" inside :ref: directive',
+                'filename',
+                1,
+                'see :ref:`workers <messenger-worker>` and :ref:`routing<messenger-routing>`',
+            ),
+            new RstSample('see :ref:`workers <messenger-worker>` and :ref:`routing<messenger-routing>`'),
+        ];
     }
 }
