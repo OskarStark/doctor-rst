@@ -24,11 +24,20 @@ use App\Value\RuleGroup;
 use App\Value\Violation;
 use App\Value\ViolationInterface;
 
-#[Description('Ensure code blocks are indented by 4 spaces.')]
-#[InvalidExample('   .. code-block:: yml')]
-#[ValidExample('  .. code-block:: yml')]
+#[Description('Ensure code blocks are indented by a multiple of 4 spaces relative to their parent, or aligned with the content of the list item they belong to.')]
+#[InvalidExample('   .. code-block:: yaml')]
+#[ValidExample('    .. code-block:: yaml')]
+#[ValidExample(<<<'RST'
+    #. Install the package:
+
+       .. code-block:: terminal
+
+           $ composer require symfony/flex
+    RST)]
 class EnsureCodeBlockIndentation extends AbstractRule implements LineContentRule
 {
+    private const string LIST_ITEM_PATTERN = '/^\s*(?:[*+-]|#\.|\d+\.|\d+\)|\(\d+\)|[A-Za-z][.)])\s+(?=\S)/';
+
     public static function getGroups(): array
     {
         return [
@@ -45,33 +54,81 @@ class EnsureCodeBlockIndentation extends AbstractRule implements LineContentRule
             return NullViolation::create();
         }
 
-        $spaces = $this->countSpaces($line);
+        $spaces = $line->indention();
 
-        if (0 !== ($spaces % 4)) {
-            $message = \sprintf(
+        if (0 === $spaces) {
+            return NullViolation::create();
+        }
+
+        $parent = self::findParent($lines, $number, $spaces);
+
+        if ($parent instanceof Line) {
+            $listItemContentOffset = self::listItemContentOffset($parent);
+
+            if (null !== $listItemContentOffset) {
+                if ($spaces === $listItemContentOffset) {
+                    return NullViolation::create();
+                }
+
+                return Violation::from(
+                    \sprintf(
+                        'Please indent code block with %d space(s) to align it with the content of the list item. Actually %d space(s)',
+                        $listItemContentOffset,
+                        $spaces,
+                    ),
+                    $filename,
+                    $number + 1,
+                    $line,
+                );
+            }
+
+            if ($parent->isDirective() && 0 === (($spaces - $parent->indention()) % 4)) {
+                return NullViolation::create();
+            }
+        }
+
+        if (0 === ($spaces % 4)) {
+            return NullViolation::create();
+        }
+
+        return Violation::from(
+            \sprintf(
                 'Please indent code block with multiple of 4 spaces, or zero. Actually %d space(s)',
                 $spaces,
-            );
-
-            return Violation::from(
-                $message,
-                $filename,
-                $number + 1,
-                $line,
-            );
-        }
-
-        return NullViolation::create();
+            ),
+            $filename,
+            $number + 1,
+            $line,
+        );
     }
 
-    private function countSpaces(Line $line): int
+    /**
+     * Returns the nearest previous non-blank line, which is less indented than the code block.
+     */
+    private static function findParent(Lines $lines, int $number, int $spaces): ?Line
     {
-        $matches = $line->raw()->match('/^(?<spaces>\s*)\.\./');
+        for ($i = $number - 1; 0 <= $i; --$i) {
+            $lines->seek($i);
+            $line = $lines->current();
 
-        if (!$matches) {
-            return 0;
+            if ($line->isBlank()) {
+                continue;
+            }
+
+            if ($line->indention() < $spaces) {
+                return $line;
+            }
         }
 
-        return mb_strlen($matches['spaces']);
+        return null;
+    }
+
+    private static function listItemContentOffset(Line $line): ?int
+    {
+        if (1 !== preg_match(self::LIST_ITEM_PATTERN, $line->raw()->toString(), $matches)) {
+            return null;
+        }
+
+        return mb_strlen($matches[0]);
     }
 }

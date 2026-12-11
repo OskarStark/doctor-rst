@@ -482,20 +482,28 @@ get_class(new MyClass())
 
 ## `ensure_code_block_indentation`
 
-  > _Ensure code blocks are indented by 4 spaces._
+  > _Ensure code blocks are indented by a multiple of 4 spaces relative to their parent, or aligned with the content of the list item they belong to._
 
 #### Groups [`@Symfony`]
 
 ##### Valid Examples :+1:
 
 ```rst
-  .. code-block:: yml
+    .. code-block:: yaml
+```
+
+```rst
+#. Install the package:
+
+   .. code-block:: terminal
+
+       $ composer require symfony/flex
 ```
 
 ##### Invalid Examples :-1:
 
 ```rst
-   .. code-block:: yml
+   .. code-block:: yaml
 ```
 
 #### References
