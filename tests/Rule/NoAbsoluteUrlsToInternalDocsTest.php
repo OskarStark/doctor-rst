@@ -1,0 +1,126 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * This file is part of DOCtor-RST.
+ *
+ * (c) Oskar Stark <oskarstark@googlemail.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace App\Tests\Rule;
+
+use App\Rule\NoAbsoluteUrlsToInternalDocs;
+use App\Tests\RstSample;
+use App\Tests\UnitTestCase;
+use App\Value\NullViolation;
+use App\Value\Violation;
+use App\Value\ViolationInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
+
+final class NoAbsoluteUrlsToInternalDocsTest extends UnitTestCase
+{
+    private const array OPTIONS = [
+        'urls' => [
+            'https://symfony.com/doc/',
+        ],
+        'allowed_urls' => [
+            'https://symfony.com/doc/current/bundles/',
+        ],
+    ];
+
+    #[Test]
+    #[DataProvider('validProvider')]
+    #[DataProvider('invalidProvider')]
+    public function check(ViolationInterface $expected, RstSample $sample): void
+    {
+        $rule = new NoAbsoluteUrlsToInternalDocs();
+        $rule->setOptions(self::OPTIONS);
+
+        self::assertEquals(
+            $expected,
+            $rule->check($sample->lines, $sample->lineNumber, 'filename'),
+        );
+    }
+
+    /**
+     * @return \Generator<string, array{0: ViolationInterface, 1: RstSample}>
+     */
+    public static function validProvider(): iterable
+    {
+        $validCases = [
+            '',
+            ':ref:`value resolvers <managing-value-resolvers>`',
+            ':doc:`Routing </routing>`',
+            '.. _`DOCtor-RST`: https://github.com/OskarStark/DOCtor-RST',
+            '.. _`Symfony`: https://symfony.com',
+            '.. _`Symfony blog`: https://symfony.com/blog/',
+            '.. _`FOSRestBundle`: https://symfony.com/doc/current/bundles/FOSRestBundle/index.html',
+            'see `the FOSRestBundle docs <https://symfony.com/doc/current/bundles/FOSRestBundle/index.html>`_',
+            'see `DOCtor-RST <https://github.com/OskarStark/DOCtor-RST>`_',
+            'the url https://symfony.com/doc/current/index.html as plain text',
+        ];
+
+        foreach ($validCases as $validCase) {
+            yield $validCase => [
+                NullViolation::create(),
+                new RstSample($validCase),
+            ];
+        }
+    }
+
+    /**
+     * @return \Generator<string, array{0: ViolationInterface, 1: RstSample}>
+     */
+    public static function invalidProvider(): iterable
+    {
+        $invalidCases = [
+            '.. _value resolvers: https://symfony.com/doc/current/controller/value_resolver.html' => 'https://symfony.com/doc/current/controller/value_resolver.html',
+            '.. _`value resolvers`: https://symfony.com/doc/current/controller/value_resolver.html' => 'https://symfony.com/doc/current/controller/value_resolver.html',
+            '    .. _`value resolvers`: https://symfony.com/doc/7.4/controller/value_resolver.html' => 'https://symfony.com/doc/7.4/controller/value_resolver.html',
+            'see `value resolvers <https://symfony.com/doc/current/controller/value_resolver.html>`_' => 'https://symfony.com/doc/current/controller/value_resolver.html',
+            'see `value resolvers <https://symfony.com/doc/current/controller/value_resolver.html>`__ for details' => 'https://symfony.com/doc/current/controller/value_resolver.html',
+        ];
+
+        foreach ($invalidCases as $invalidCase => $url) {
+            yield $invalidCase => [
+                Violation::from(
+                    \sprintf('Please use :ref: or :doc: instead of the absolute url "%s"', $url),
+                    'filename',
+                    1,
+                    $invalidCase,
+                ),
+                new RstSample($invalidCase),
+            ];
+        }
+    }
+
+    #[Test]
+    public function withoutConfiguredUrlsNothingIsReported(): void
+    {
+        $rule = new NoAbsoluteUrlsToInternalDocs();
+        $rule->setOptions([]);
+
+        $sample = new RstSample('.. _`value resolvers`: https://symfony.com/doc/current/controller/value_resolver.html');
+
+        self::assertEquals(
+            NullViolation::create(),
+            $rule->check($sample->lines, $sample->lineNumber, 'filename'),
+        );
+    }
+
+    #[Test]
+    public function invalidOptionTypeThrows(): void
+    {
+        $rule = new NoAbsoluteUrlsToInternalDocs();
+
+        $this->expectException(InvalidOptionsException::class);
+
+        $rule->setOptions(['urls' => 'https://symfony.com/doc/']);
+    }
+}
