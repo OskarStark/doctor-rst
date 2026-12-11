@@ -58,10 +58,10 @@ final class NoUnusedIncFilesTest extends UnitTestCase
         $this->filesystem->dumpFile(
             $this->tempDir.'/index.rst',
             <<<'RST'
-Main content
+                Main content
 
-.. include:: included.rst.inc
-RST
+                .. include:: included.rst.inc
+                RST
         );
 
         $finder = new Finder();
@@ -80,10 +80,10 @@ RST
         $this->filesystem->dumpFile(
             $this->tempDir.'/index.rst',
             <<<'RST'
-Main content
+                Main content
 
-.. literalinclude:: code.rst.inc
-RST
+                .. literalinclude:: code.rst.inc
+                RST
         );
 
         $finder = new Finder();
@@ -110,6 +110,8 @@ RST
         self::assertCount(1, $violations);
         self::assertInstanceOf(Violation::class, $violations[0]);
         self::assertSame('The file "unused.rst.inc" is not included anywhere and should be removed.', $violations[0]->message());
+        self::assertSame(realpath($this->tempDir.'/unused.rst.inc'), $violations[0]->filename());
+        self::assertSame(1, $violations[0]->lineno());
     }
 
     #[Test]
@@ -121,10 +123,10 @@ RST
         $this->filesystem->dumpFile(
             $this->tempDir.'/index.rst',
             <<<'RST'
-Main content
+                Main content
 
-.. include:: used.rst.inc
-RST
+                .. include:: used.rst.inc
+                RST
         );
 
         $finder = new Finder();
@@ -144,10 +146,10 @@ RST
         $this->filesystem->dumpFile(
             $this->tempDir.'/index.rst',
             <<<'RST'
-Main content
+                Main content
 
-.. include:: /_includes/shared.rst.inc
-RST
+                .. include:: /_includes/shared.rst.inc
+                RST
         );
 
         $finder = new Finder();
@@ -167,10 +169,10 @@ RST
         $this->filesystem->dumpFile(
             $this->tempDir.'/docs/index.rst',
             <<<'RST'
-Main content
+                Main content
 
-.. include:: snippet.rst.inc
-RST
+                .. include:: snippet.rst.inc
+                RST
         );
 
         $finder = new Finder();
@@ -191,10 +193,10 @@ RST
         $this->filesystem->dumpFile(
             $this->tempDir.'/docs/index.rst',
             <<<'RST'
-Main content
+                Main content
 
-.. include:: ../_includes/shared.rst.inc
-RST
+                .. include:: ../_includes/shared.rst.inc
+                RST
         );
 
         $finder = new Finder();
@@ -204,5 +206,62 @@ RST
         $violations = $rule->check($finder, $this->tempDir);
 
         self::assertSame([], $violations);
+    }
+
+    #[Test]
+    public function noViolationWhenIncFileIsUsedWithIndentedInclude(): void
+    {
+        $this->filesystem->dumpFile($this->tempDir.'/note.rst.inc', 'Note content');
+        $this->filesystem->dumpFile(
+            $this->tempDir.'/index.rst',
+            <<<'RST'
+                Main content
+
+                .. note::
+
+                    .. include:: note.rst.inc
+                RST
+        );
+
+        $finder = new Finder();
+        $finder->files()->name(['*.rst', '*.rst.inc'])->in($this->tempDir);
+
+        $rule = new NoUnusedIncFiles();
+        $violations = $rule->check($finder, $this->tempDir);
+
+        self::assertSame([], $violations);
+    }
+
+    #[Test]
+    public function noViolationWhenIncFileIsUsedByAnotherIncFile(): void
+    {
+        $this->filesystem->dumpFile($this->tempDir.'/inner.rst.inc', 'Inner content');
+        $this->filesystem->dumpFile($this->tempDir.'/outer.rst.inc', '.. include:: inner.rst.inc');
+        $this->filesystem->dumpFile($this->tempDir.'/index.rst', '.. include:: /outer.rst.inc');
+
+        $finder = new Finder();
+        $finder->files()->name(['*.rst', '*.rst.inc'])->in($this->tempDir);
+
+        $rule = new NoUnusedIncFiles();
+        $violations = $rule->check($finder, $this->tempDir);
+
+        self::assertSame([], $violations);
+    }
+
+    #[Test]
+    public function violationWhenIncludedFileDoesNotMatchPath(): void
+    {
+        $this->filesystem->mkdir($this->tempDir.'/docs');
+        $this->filesystem->dumpFile($this->tempDir.'/docs/snippet.rst.inc', 'Snippet content');
+        $this->filesystem->dumpFile($this->tempDir.'/index.rst', '.. include:: snippet.rst.inc');
+
+        $finder = new Finder();
+        $finder->files()->name(['*.rst', '*.rst.inc'])->in($this->tempDir);
+
+        $rule = new NoUnusedIncFiles();
+        $violations = $rule->check($finder, $this->tempDir);
+
+        self::assertCount(1, $violations);
+        self::assertSame('The file "docs/snippet.rst.inc" is not included anywhere and should be removed.', $violations[0]->message());
     }
 }

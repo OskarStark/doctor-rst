@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace App\Command;
 
 use App\Analyzer\MemoizingAnalyzer;
+use App\Analyzer\RuleFilter;
 use App\Formatter\Registry as FormatterRegistry;
 use App\Handler\Registry;
 use App\Rule\Configurable;
@@ -191,16 +192,18 @@ class AnalyzeCommand extends Command
         }
 
         // Run DirectoryContentRules after all files have been analyzed
-        $directoryRules = array_filter(
-            $this->rulesConfiguration->getRulesForAll(),
-            static fn ($rule) => $rule instanceof DirectoryContentRule,
-        );
-
         $directoryViolations = [];
 
-        /** @var DirectoryContentRule $rule */
-        foreach ($directoryRules as $rule) {
-            $directoryViolations = [...$directoryViolations, ...$rule->check(clone $finder, $analyzeDir)];
+        foreach (RuleFilter::byType($this->rulesConfiguration->getRulesForAll(), DirectoryContentRule::class) as $rule) {
+            foreach ($rule->check(clone $finder, $analyzeDir) as $violation) {
+                $relativePath = ltrim(substr($violation->filename(), \strlen($analyzeDir)), '/');
+
+                if (!\in_array($rule, $this->rulesConfiguration->getRulesForFilePath($relativePath), true)) {
+                    continue;
+                }
+
+                $directoryViolations[] = $violation;
+            }
         }
 
         $analyzerResult = new AnalyzerResult($fileResults, $whitelistConfig, $directoryViolations);

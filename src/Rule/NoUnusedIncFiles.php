@@ -38,12 +38,13 @@ final class NoUnusedIncFiles extends AbstractRule implements DirectoryContentRul
         $referencedFiles = [];
 
         // Collect all .rst.inc files
-        $incFinder = new Finder();
-        $incFinder->files()->name('*.rst.inc')->in($analyzeDir)->exclude('vendor');
+        foreach ($finder as $file) {
+            if (!str_ends_with($file->getFilename(), '.rst.inc')) {
+                continue;
+            }
 
-        foreach ($incFinder as $file) {
             $relativePath = $file->getRelativePathname();
-            $incFiles[$relativePath] = $file->getRealPath();
+            $incFiles[str_replace('\\', '/', $relativePath)] = (string) $file->getRealPath();
         }
 
         if ([] === $incFiles) {
@@ -52,7 +53,13 @@ final class NoUnusedIncFiles extends AbstractRule implements DirectoryContentRul
 
         // Scan all .rst and .rst.inc files for include/literalinclude directives
         foreach ($finder as $file) {
-            $content = file_get_contents($file->getRealPath());
+            $realPath = $file->getRealPath();
+
+            if (false === $realPath) {
+                continue;
+            }
+
+            $content = file_get_contents($realPath);
 
             if (false === $content) {
                 continue;
@@ -60,7 +67,7 @@ final class NoUnusedIncFiles extends AbstractRule implements DirectoryContentRul
 
             // Match include and literalinclude directives
             // Pattern: .. include:: path or .. literalinclude:: path
-            if (preg_match_all('/^\.\.\s+(?:include|literalinclude)::\s*(.+)$/m', $content, $matches)) {
+            if (preg_match_all('/^[ \t]*\.\.[ \t]+(?:include|literalinclude)::[ \t]*(.+)$/m', $content, $matches)) {
                 foreach ($matches[1] as $includePath) {
                     $includePath = trim($includePath);
 
@@ -69,13 +76,13 @@ final class NoUnusedIncFiles extends AbstractRule implements DirectoryContentRul
                         $absolutePath = $analyzeDir.$includePath;
                     } else {
                         // Handle relative paths
-                        $absolutePath = \dirname($file->getRealPath()).'/'.$includePath;
+                        $absolutePath = \dirname($realPath).'/'.$includePath;
                     }
 
-                    $realPath = realpath($absolutePath);
+                    $referencedPath = realpath($absolutePath);
 
-                    if (false !== $realPath) {
-                        $referencedFiles[$realPath] = true;
+                    if (false !== $referencedPath) {
+                        $referencedFiles[$referencedPath] = true;
                     }
                 }
             }
@@ -88,7 +95,7 @@ final class NoUnusedIncFiles extends AbstractRule implements DirectoryContentRul
             if (!isset($referencedFiles[$absolutePath])) {
                 $violations[] = Violation::from(
                     \sprintf('The file "%s" is not included anywhere and should be removed.', $relativePath),
-                    $relativePath,
+                    $absolutePath,
                     1,
                     '',
                 );
