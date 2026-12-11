@@ -70,4 +70,30 @@ OUTPUT;
 
         self::assertSame($expected, $bufferedOutput->fetch());
     }
+
+    #[Test]
+    public function formatDirectoryViolations(): void
+    {
+        $analyzeDir = \dirname(__DIR__, 2).'/dummy';
+
+        $bufferedOutput = new BufferedOutput();
+        $style = new SymfonyStyle(self::createStub(InputInterface::class), $bufferedOutput);
+
+        $analyzerResult = new AnalyzerResult([], [], [
+            Violation::from('The file "docs/unused.rst.inc" is not included anywhere and should be removed.', $analyzeDir.'/docs/unused.rst.inc', 1, ''),
+        ]);
+
+        new GithubFormatter(new ConsoleFormatter())->format($style, $analyzerResult, $analyzeDir, true);
+
+        $expected = <<<OUTPUT
+            ✘ The file "docs/unused.rst.inc" is not included anywhere and should be removed.
+
+             [WARNING] Found "1" directory-level violation!                                 
+
+            ::error file={$analyzeDir}/docs/unused.rst.inc,line=1::The file "docs/unused.rst.inc" is not included anywhere and should be removed.
+
+            OUTPUT;
+
+        self::assertSame($expected, $bufferedOutput->fetch());
+    }
 }
