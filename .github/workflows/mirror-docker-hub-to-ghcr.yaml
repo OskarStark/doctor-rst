@@ -1,0 +1,73 @@
+name: "Mirror Docker Hub images to GHCR"
+
+# One-off: copies the already published images from Docker Hub to the GitHub
+# Container Registry, byte for byte (same digests, all platforms). New releases
+# are pushed to both registries by build-docker.yaml.
+
+on:
+    workflow_dispatch:
+        inputs:
+            tags:
+                description: 'Space separated tags to copy, empty copies all tags'
+                required: false
+                default: ''
+
+env:
+    SOURCE: "docker.io/oskarstark/doctor-rst"
+    TARGET: "ghcr.io/oskarstark/doctor-rst"
+
+jobs:
+    mirror:
+        name: 'Mirror'
+        runs-on: "ubuntu-latest"
+        permissions:
+            contents: read
+            packages: write
+        steps:
+            # authenticated pulls have a higher rate limit than anonymous ones
+            - name: Login to Dockerhub
+              uses: docker/login-action@v4.8.0
+              with:
+                username: "oskarstark"
+                password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+            - name: Login to GitHub Container Registry
+              uses: docker/login-action@v4.8.0
+              with:
+                registry: ghcr.io
+                username: ${{ github.actor }}
+                password: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v4.4.1
+
+            - name: Copy images
+              env:
+                  TAGS: ${{ inputs.tags }}
+              run: |
+                  set -euo pipefail
+
+                  if [ -z "${TAGS}" ]; then
+                      url="https://hub.docker.com/v2/repositories/oskarstark/doctor-rst/tags?page_size=100"
+                      while [ -n "${url}" ] && [ "${url}" != "null" ]; do
+                          page="$(curl -fsSL "${url}")"
+                          TAGS="${TAGS} $(echo "${page}" | jq -r '.results[].name' | tr '\n' ' ')"
+                          url="$(echo "${page}" | jq -r '.next')"
+                      done
+                  fi
+
+                  failed=""
+                  for tag in ${TAGS}; do
+                      echo "::group::${tag}"
+                      if docker buildx imagetools create --tag "${TARGET}:${tag}" "${SOURCE}:${tag}"; then
+                          echo "copied ${tag}"
+                      else
+                          failed="${failed} ${tag}"
+                      fi
+                      echo "::endgroup::"
+                  done
+
+                  if [ -n "${failed}" ]; then
+                      echo "::error::Failed to copy:${failed}"
+                      exit 1
+                  fi
