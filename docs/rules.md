@@ -48,6 +48,7 @@
 * [lowercase_as_in_use_statements](#lowercase_as_in_use_statements)
 * [max_blank_lines](#max_blank_lines)
 * [max_colons](#max_colons)
+* [no_absolute_urls_to_internal_docs](#no_absolute_urls_to_internal_docs)
 * [no_admin_yaml](#no_admin_yaml)
 * [no_app_bundle](#no_app_bundle)
 * [no_app_console](#no_app_console)
@@ -946,6 +947,36 @@ temp:::
 
 - Rule class: [App\Rule\MaxColons](https://github.com/OskarStark/doctor-rst/blob/develop/src/Rule/MaxColons.php)
 - Test class: [App\Tests\Rule\MaxColonsTest](https://github.com/OskarStark/doctor-rst/blob/develop/tests/Rule/MaxColonsTest.php)
+
+## `no_absolute_urls_to_internal_docs`
+
+  > _Ensure absolute urls pointing to the documentation itself are not used, use :ref: or :doc: instead. Configure regular expressions matching the urls of the documentation with "patterns" and exceptions (e.g. third-party docs hosted on the same domain) with "allowed_patterns"._
+
+#### Groups [`@Symfony`]
+
+#### Configuration options
+
+Name | Required
+--- | ---
+`patterns` | `false` | `string[]`
+`allowed_patterns` | `false` | `string[]`
+
+##### Valid Examples :+1:
+
+```rst
+:ref:`value resolvers <managing-value-resolvers>`
+```
+
+##### Invalid Examples :-1:
+
+```rst
+.. _`value resolvers`: https://symfony.com/doc/current/controller/value_resolver.html
+```
+
+#### References
+
+- Rule class: [App\Rule\NoAbsoluteUrlsToInternalDocs](https://github.com/OskarStark/doctor-rst/blob/develop/src/Rule/NoAbsoluteUrlsToInternalDocs.php)
+- Test class: [App\Tests\Rule\NoAbsoluteUrlsToInternalDocsTest](https://github.com/OskarStark/doctor-rst/blob/develop/tests/Rule/NoAbsoluteUrlsToInternalDocsTest.php)
 
 ## `no_admin_yaml`
 
