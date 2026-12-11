@@ -53,5 +53,20 @@ final class SpaceBetweenLabelAndLinkInDocTest extends UnitTestCase
             NullViolation::create(),
             new RstSample(':doc:`File </reference/constraints/File>`'),
         ];
+
+        yield 'inline literal with angle brackets after the role' => [
+            NullViolation::create(),
+            new RstSample('see :doc:`File </reference/constraints/File>` and wrap it in a ``<div>``'),
+        ];
+
+        yield 'second role in one line is invalid' => [
+            Violation::from(
+                'Please add a space between "Image" and "</reference/constraints/Image>" inside :doc: directive',
+                'filename',
+                1,
+                'see :doc:`File </reference/constraints/File>` and :doc:`Image</reference/constraints/Image>`',
+            ),
+            new RstSample('see :doc:`File </reference/constraints/File>` and :doc:`Image</reference/constraints/Image>`'),
+        ];
     }
 }

@@ -41,8 +41,12 @@ final class SpaceBetweenLabelAndLinkInRef extends AbstractRule implements LineCo
         $lines->seek($number);
         $line = $lines->current();
 
-        if ($matches = $line->raw()->match('/:ref:`(?P<label>.*)<(?P<link>.*)>`/')) {
-            /** @var array{label: string, link: string} $matches */
+        // label and link must not contain a backtick, otherwise the match would
+        // span several roles or reach into inline literals like ``<div>``
+        $allMatches = $line->raw()->match('/:ref:`(?P<label>[^`<]*)<(?P<link>[^`>]*)>`/', \PREG_SET_ORDER);
+
+        /** @var list<array{label: string, link: string}> $allMatches */
+        foreach ($allMatches as $matches) {
             if (!u($matches['label'])->endsWith(' ')) {
                 $message = \sprintf(
                     'Please add a space between "%s" and "<%s>" inside :ref: directive',
