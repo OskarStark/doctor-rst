@@ -46,9 +46,10 @@ jobs:
 
         strategy:
             matrix:
+                # php-cs-fixer supports PHP syntax only up to 8.5;
+                # re-add 8.6 once upstream supports it
                 php-version:
                     - '8.5'
-                    - '8.6'
 
         steps:
             - name: "Checkout code"
@@ -68,8 +69,6 @@ jobs:
 
             - name: "Run friendsofphp/php-cs-fixer"
               run: "vendor/bin/php-cs-fixer fix --diff --verbose"
-              env:
-                  PHP_CS_FIXER_IGNORE_ENV: 1
 
     composer-normalize:
         name: composer normalize
