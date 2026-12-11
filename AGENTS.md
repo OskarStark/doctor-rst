@@ -9,7 +9,9 @@ repository before the pull request is opened:
 1. Look up the maintained Symfony versions (`maintained_versions` in
    https://symfony.com/releases.json) and start with the **lowest maintained
    branch**, then run it against every newer maintained branch up to the
-   development branch.
+   development branch. Only these branches count: older branches like `6.4`
+   still exist in symfony-docs but are not maintained anymore, so don't test
+   against them and don't open pull requests for them.
 2. Run only the new rule, with a `.doctor-rst.yaml` that enables just this rule
    (and its options):
 
