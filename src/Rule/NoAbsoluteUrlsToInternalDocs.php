@@ -23,9 +23,11 @@ use App\Value\NullViolation;
 use App\Value\RuleGroup;
 use App\Value\Violation;
 use App\Value\ViolationInterface;
+use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
+use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-#[Description('Ensure absolute urls pointing to the documentation itself are not used, use :ref: or :doc: instead. Configure the url prefixes of the documentation with "urls" and exceptions (e.g. third-party docs hosted on the same domain) with "allowed_urls". Both accept "*" as a wildcard for a single path segment, e.g. "https://symfony.com/doc/*/bundles/*Bundle/".')]
+#[Description('Ensure absolute urls pointing to the documentation itself are not used, use :ref: or :doc: instead. Configure regular expressions matching the urls of the documentation with "patterns" and exceptions (e.g. third-party docs hosted on the same domain) with "allowed_patterns".')]
 #[InvalidExample('.. _`value resolvers`: https://symfony.com/doc/current/controller/value_resolver.html')]
 #[ValidExample(':ref:`value resolvers <managing-value-resolvers>`')]
 final class NoAbsoluteUrlsToInternalDocs extends AbstractRule implements Configurable, LineContentRule
@@ -33,20 +35,34 @@ final class NoAbsoluteUrlsToInternalDocs extends AbstractRule implements Configu
     /**
      * @var list<string>
      */
-    private array $urls = [];
+    private array $patterns = [];
 
     /**
      * @var list<string>
      */
-    private array $allowedUrls = [];
+    private array $allowedPatterns = [];
 
     public function configureOptions(OptionsResolver $resolver): OptionsResolver
     {
+        // the allowed types ensure a list of strings before the normalizer runs
+        $validate = static function (Options $options, array $patterns): array {
+            /** @var string[] $patterns */
+            foreach ($patterns as $pattern) {
+                if (false === @preg_match($pattern, '')) {
+                    throw new InvalidOptionsException(\sprintf('The pattern "%s" is not a valid regular expression.', $pattern));
+                }
+            }
+
+            return array_values($patterns);
+        };
+
         $resolver
-            ->setDefault('urls', [])
-            ->setAllowedTypes('urls', 'string[]')
-            ->setDefault('allowed_urls', [])
-            ->setAllowedTypes('allowed_urls', 'string[]');
+            ->setDefault('patterns', [])
+            ->setAllowedTypes('patterns', 'string[]')
+            ->setNormalizer('patterns', $validate)
+            ->setDefault('allowed_patterns', [])
+            ->setAllowedTypes('allowed_patterns', 'string[]')
+            ->setNormalizer('allowed_patterns', $validate);
 
         return $resolver;
     }
@@ -57,13 +73,13 @@ final class NoAbsoluteUrlsToInternalDocs extends AbstractRule implements Configu
 
         $resolvedOptions = $resolver->resolve($options);
 
-        /** @var string[] $urls */
-        $urls = $resolvedOptions['urls'];
-        $this->urls = array_values($urls);
+        /** @var list<string> $patterns */
+        $patterns = $resolvedOptions['patterns'];
+        $this->patterns = $patterns;
 
-        /** @var string[] $allowedUrls */
-        $allowedUrls = $resolvedOptions['allowed_urls'];
-        $this->allowedUrls = array_values($allowedUrls);
+        /** @var list<string> $allowedPatterns */
+        $allowedPatterns = $resolvedOptions['allowed_patterns'];
+        $this->allowedPatterns = $allowedPatterns;
     }
 
     public static function getGroups(): array
@@ -73,7 +89,7 @@ final class NoAbsoluteUrlsToInternalDocs extends AbstractRule implements Configu
 
     public function check(Lines $lines, int $number, string $filename): ViolationInterface
     {
-        if ([] === $this->urls) {
+        if ([] === $this->patterns) {
             return NullViolation::create();
         }
 
@@ -117,23 +133,10 @@ final class NoAbsoluteUrlsToInternalDocs extends AbstractRule implements Configu
 
     private function isInternal(string $url): bool
     {
-        if (array_any($this->allowedUrls, static fn (string $allowedUrl): bool => self::startsWith($url, $allowedUrl))) {
+        if (array_any($this->allowedPatterns, static fn (string $pattern): bool => 1 === preg_match($pattern, $url))) {
             return false;
         }
 
-        return array_any($this->urls, static fn (string $internalUrl): bool => self::startsWith($url, $internalUrl));
-    }
-
-    // The prefix may contain "*" as a wildcard for a single path segment,
-    // e.g. "https://symfony.com/doc/*/bundles/*Bundle/".
-    private static function startsWith(string $url, string $prefix): bool
-    {
-        if (!str_contains($prefix, '*')) {
-            return str_starts_with($url, $prefix);
-        }
-
-        $pattern = str_replace('\*', '[^/]*', preg_quote($prefix, '#'));
-
-        return 1 === preg_match('#^'.$pattern.'#', $url);
+        return array_any($this->patterns, static fn (string $pattern): bool => 1 === preg_match($pattern, $url));
     }
 }

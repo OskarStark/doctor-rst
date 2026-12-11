@@ -26,12 +26,12 @@ use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 final class NoAbsoluteUrlsToInternalDocsTest extends UnitTestCase
 {
     private const array OPTIONS = [
-        'urls' => [
-            'https://symfony.com/doc/',
+        'patterns' => [
+            '{^https?://symfony\.com/doc/}',
         ],
-        'allowed_urls' => [
-            'https://symfony.com/doc/*/bundles/*Bundle/',
-            'https://symfony.com/doc/*/cloud/',
+        'allowed_patterns' => [
+            '{^https?://symfony\.com/doc/[^/]+/bundles/\w+Bundle/}',
+            '{^https?://symfony\.com/doc/[^/]+/cloud/}',
         ],
     ];
 
@@ -121,12 +121,23 @@ final class NoAbsoluteUrlsToInternalDocsTest extends UnitTestCase
     }
 
     #[Test]
-    public function invalidOptionTypeThrows(): void
+    #[DataProvider('invalidOptionsProvider')]
+    public function invalidOptionsThrow(array $options): void
     {
         $rule = new NoAbsoluteUrlsToInternalDocs();
 
         $this->expectException(InvalidOptionsException::class);
 
-        $rule->setOptions(['urls' => 'https://symfony.com/doc/']);
+        $rule->setOptions($options);
+    }
+
+    /**
+     * @return \Generator<string, array{0: array<string, mixed>}>
+     */
+    public static function invalidOptionsProvider(): iterable
+    {
+        yield 'patterns is not a list' => [['patterns' => '{^https://symfony\.com/doc/}']];
+        yield 'invalid pattern' => [['patterns' => ['https://symfony.com/doc/']]];
+        yield 'invalid allowed pattern' => [['patterns' => ['{^https://symfony\.com/doc/}'], 'allowed_patterns' => ['{unclosed']]];
     }
 }

@@ -950,7 +950,7 @@ temp:::
 
 ## `no_absolute_urls_to_internal_docs`
 
-  > _Ensure absolute urls pointing to the documentation itself are not used, use :ref: or :doc: instead. Configure the url prefixes of the documentation with "urls" and exceptions (e.g. third-party docs hosted on the same domain) with "allowed_urls". Both accept "*" as a wildcard for a single path segment, e.g. "https://symfony.com/doc/*/bundles/*Bundle/"._
+  > _Ensure absolute urls pointing to the documentation itself are not used, use :ref: or :doc: instead. Configure regular expressions matching the urls of the documentation with "patterns" and exceptions (e.g. third-party docs hosted on the same domain) with "allowed_patterns"._
 
 #### Groups [`@Symfony`]
 
@@ -958,8 +958,8 @@ temp:::
 
 Name | Required
 --- | ---
-`urls` | `false` | `string[]`
-`allowed_urls` | `false` | `string[]`
+`patterns` | `false` | `string[]`
+`allowed_patterns` | `false` | `string[]`
 
 ##### Valid Examples :+1:
 
