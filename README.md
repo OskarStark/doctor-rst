@@ -29,14 +29,14 @@ jobs:
               uses: actions/checkout@v4
 
             - name: DOCtor-RST
-              uses: docker://ghcr.io/oskarstark/doctor-rst:1.89.0
+              uses: docker://ghcr.io/oskarstark/doctor-rst:1.90.0
               with:
                   args: --short --error-format=github
 ```
 
 If your `*.rst` files are not located in root:
 ```diff
-              uses: docker://ghcr.io/oskarstark/doctor-rst:1.89.0
+              uses: docker://ghcr.io/oskarstark/doctor-rst:1.90.0
               with:
                   args: --short --error-format=github
 +              env:
@@ -79,7 +79,7 @@ Use Caching to Speedup your GithubActions builds
 +                      doctor-rst-   
 +
             - name: "Run DOCtor-RST"
-              uses: docker://ghcr.io/oskarstark/doctor-rst:1.89.0
+              uses: docker://ghcr.io/oskarstark/doctor-rst:1.90.0
               with:
 -                 args: --short --error-format=github
 +                 args: --short --error-format=github --cache-file=/github/workspace/.cache/doctor-rst.cache
@@ -93,7 +93,7 @@ GitHub Container Registry: https://github.com/OskarStark/doctor-rst/pkgs/contain
 
 You can run it in any given directory like this:
 
-`docker run --rm -it -e DOCS_DIR='/docs' -v ${PWD}:/docs ghcr.io/oskarstark/doctor-rst:1.89.0`
+`docker run --rm -it -e DOCS_DIR='/docs' -v ${PWD}:/docs ghcr.io/oskarstark/doctor-rst:1.90.0`
 
 Local usage
 -----------
