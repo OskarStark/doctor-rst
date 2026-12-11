@@ -93,7 +93,7 @@ final class NoAbsoluteUrlsToInternalDocsTest extends UnitTestCase
                     \sprintf('Please use :ref: or :doc: instead of the absolute url "%s"', $url),
                     'filename',
                     1,
-                    $invalidCase,
+                    trim($invalidCase),
                 ),
                 new RstSample($invalidCase),
             ];
