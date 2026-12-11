@@ -29,14 +29,14 @@ jobs:
               uses: actions/checkout@v4
 
             - name: DOCtor-RST
-              uses: docker://oskarstark/doctor-rst
+              uses: docker://ghcr.io/oskarstark/doctor-rst:1.89.0
               with:
                   args: --short --error-format=github
 ```
 
 If your `*.rst` files are not located in root:
 ```diff
-              uses: docker://oskarstark/doctor-rst
+              uses: docker://ghcr.io/oskarstark/doctor-rst:1.89.0
               with:
                   args: --short --error-format=github
 +              env:
@@ -79,7 +79,7 @@ Use Caching to Speedup your GithubActions builds
 +                      doctor-rst-   
 +
             - name: "Run DOCtor-RST"
-              uses: docker://oskarstark/doctor-rst
+              uses: docker://ghcr.io/oskarstark/doctor-rst:1.89.0
               with:
 -                 args: --short --error-format=github
 +                 args: --short --error-format=github --cache-file=/github/workspace/.cache/doctor-rst.cache
@@ -88,12 +88,14 @@ Use Caching to Speedup your GithubActions builds
 Docker
 ------
 
-A Docker-Image is built automatically and located here:
-https://cloud.docker.com/u/oskarstark/repository/docker/oskarstark/doctor-rst
+A Docker-Image is built automatically for every release and published to the
+GitHub Container Registry: https://github.com/OskarStark/doctor-rst/pkgs/container/doctor-rst
+
+It is also still available on Docker Hub as `oskarstark/doctor-rst`.
 
 You can run it in any given directory like this:
 
-`docker run --rm -it -e DOCS_DIR='/docs' -v ${PWD}:/docs  oskarstark/doctor-rst:latest`
+`docker run --rm -it -e DOCS_DIR='/docs' -v ${PWD}:/docs ghcr.io/oskarstark/doctor-rst:1.89.0`
 
 Local usage
 -----------
