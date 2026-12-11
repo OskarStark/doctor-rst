@@ -10,6 +10,16 @@ updates:
             include: "scope"
             prefix: "composer"
         directory: "/"
+        # Rector loads PHPStan's phar but ships its own copy of
+        # phpstan/phpdoc-parser, so a PHPStan release can only land together
+        # with the Rector release built against it. Grouped, both move in one
+        # pull request, and Dependabot refreshes that pull request when the
+        # matching Rector release appears.
+        groups:
+            phpstan-and-rector:
+                patterns:
+                    - "phpstan/*"
+                    - "rector/*"
         labels:
             - "dependencies"
             - "automerge"
