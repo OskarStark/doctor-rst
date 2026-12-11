@@ -19,6 +19,7 @@ jobs:
             matrix:
                 php-version:
                     - "8.5"
+                    - "8.6"
 
         steps:
             # a pull request from a fork has its branch over there, so it can neither be

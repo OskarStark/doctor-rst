@@ -25,7 +25,7 @@
         "ergebnis/php-cs-fixer-config": "^6.59.0",
         "friendsofphp/php-cs-fixer": "^3.93.1",
         "icanhazstring/composer-unused": "^0.9.6",
-        "maglnet/composer-require-checker": "^4.20.0",
+        "maglnet/composer-require-checker": "^4.25.0",
         "mikey179/vfsstream": "^1.6.12",
         "phpstan/extension-installer": "^1.4.3",
         "phpstan/phpstan": "^2.1.38",
