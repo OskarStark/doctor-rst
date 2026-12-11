@@ -91,8 +91,6 @@ Docker
 A Docker-Image is built automatically for every release and published to the
 GitHub Container Registry: https://github.com/OskarStark/doctor-rst/pkgs/container/doctor-rst
 
-It is also still available on Docker Hub as `oskarstark/doctor-rst`.
-
 You can run it in any given directory like this:
 
 `docker run --rm -it -e DOCS_DIR='/docs' -v ${PWD}:/docs ghcr.io/oskarstark/doctor-rst:1.89.0`
