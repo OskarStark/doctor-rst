@@ -22,6 +22,7 @@
 * [ensure_attribute_between_backticks_in_content](#ensure_attribute_between_backticks_in_content)
 * [ensure_bash_prompt_before_composer_command](#ensure_bash_prompt_before_composer_command)
 * [ensure_class_constant](#ensure_class_constant)
+* [ensure_code_block_indentation](#ensure_code_block_indentation)
 * [ensure_correct_format_for_phpfunction](#ensure_correct_format_for_phpfunction)
 * [ensure_exactly_one_space_before_directive_type](#ensure_exactly_one_space_before_directive_type)
 * [ensure_exactly_one_space_between_link_definition_and_link](#ensure_exactly_one_space_between_link_definition_and_link)
@@ -479,6 +480,37 @@ get_class(new MyClass())
 
 - Rule class: [App\Rule\EnsureClassConstant](https://github.com/OskarStark/doctor-rst/blob/develop/src/Rule/EnsureClassConstant.php)
 - Test class: [App\Tests\Rule\EnsureClassConstantTest](https://github.com/OskarStark/doctor-rst/blob/develop/tests/Rule/EnsureClassConstantTest.php)
+
+## `ensure_code_block_indentation`
+
+  > _Ensure code blocks are indented by a multiple of 4 spaces relative to their parent, or aligned with the content of the list item they belong to._
+
+#### Groups [`@Symfony`]
+
+##### Valid Examples :+1:
+
+```rst
+    .. code-block:: yaml
+```
+
+```rst
+#. Install the package:
+
+   .. code-block:: terminal
+
+       $ composer require symfony/flex
+```
+
+##### Invalid Examples :-1:
+
+```rst
+   .. code-block:: yaml
+```
+
+#### References
+
+- Rule class: [App\Rule\EnsureCodeBlockIndentation](https://github.com/OskarStark/doctor-rst/blob/develop/src/Rule/EnsureCodeBlockIndentation.php)
+- Test class: [App\Tests\Rule\EnsureCodeBlockIndentationTest](https://github.com/OskarStark/doctor-rst/blob/develop/tests/Rule/EnsureCodeBlockIndentationTest.php)
 
 ## `ensure_correct_format_for_phpfunction`
 
