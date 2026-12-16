@@ -26,15 +26,15 @@ use App\Value\ViolationInterface;
 
 #[Description('Ensure lines end with `::` (shorthand) if followed by a blank line and an indented block.')]
 #[InvalidExample(<<<'RST'
-use it as follows:
+    use it as follows:
 
-    $uuidFactory = new UuidFactory();
-RST)]
+        $uuidFactory = new UuidFactory();
+    RST)]
 #[ValidExample(<<<'RST'
-use it as follows::
+    use it as follows::
 
-    $uuidFactory = new UuidFactory();
-RST)]
+        $uuidFactory = new UuidFactory();
+    RST)]
 final class EnsureShorthandColons extends AbstractRule implements LineContentRule
 {
     use DirectiveTrait;

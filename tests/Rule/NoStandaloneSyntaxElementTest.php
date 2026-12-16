@@ -45,12 +45,12 @@ final class NoStandaloneSyntaxElementTest extends AbstractLineContentRuleTestCas
                 '::',
             ),
             new RstSample(<<<'RST'
-The following example shows the usage:
+                The following example shows the usage:
 
-::
+                ::
 
-    $uuidFactory = new UuidFactory();
-RST, 2),
+                    $uuidFactory = new UuidFactory();
+                RST, 2),
         ];
 
         yield 'indented shorthand alone on a line' => [
@@ -61,50 +61,50 @@ RST, 2),
                 '::',
             ),
             new RstSample(<<<'RST'
-.. note::
+                .. note::
 
-    ::
+                    ::
 
-        $uuidFactory = new UuidFactory();
-RST, 2),
+                        $uuidFactory = new UuidFactory();
+                RST, 2),
         ];
 
         yield 'shorthand attached to a sentence' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-The following example shows the usage::
+                The following example shows the usage::
 
-    $uuidFactory = new UuidFactory();
-RST),
+                    $uuidFactory = new UuidFactory();
+                RST),
         ];
 
         yield 'explicit directive' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-.. code-block:: php
+                .. code-block:: php
 
-    $uuidFactory = new UuidFactory();
-RST),
+                    $uuidFactory = new UuidFactory();
+                RST),
         ];
 
         yield 'blank line' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-The following example shows the usage::
+                The following example shows the usage::
 
-    $uuidFactory = new UuidFactory();
-RST, 1),
+                    $uuidFactory = new UuidFactory();
+                RST, 1),
         ];
 
         yield 'inside a code block' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-.. code-block:: rst
+                .. code-block:: rst
 
-    ::
+                    ::
 
-        $uuidFactory = new UuidFactory();
-RST, 2),
+                        $uuidFactory = new UuidFactory();
+                RST, 2),
         ];
     }
 
@@ -139,12 +139,12 @@ RST, 2),
         yield 'default element is no longer reported' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-The following example shows the usage:
+                The following example shows the usage:
 
-::
+                ::
 
-    $uuidFactory = new UuidFactory();
-RST, 2),
+                    $uuidFactory = new UuidFactory();
+                RST, 2),
         ];
     }
 }

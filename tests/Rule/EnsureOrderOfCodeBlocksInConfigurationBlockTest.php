@@ -41,189 +41,189 @@ final class EnsureOrderOfCodeBlocksInConfigurationBlockTest extends UnitTestCase
     public static function validProvider(): iterable
     {
         $valid = <<<'RST'
-.. configuration-block::
+            .. configuration-block::
 
-    .. code-block:: php-symfony
+                .. code-block:: php-symfony
 
-        test
+                    test
 
-    .. code-block:: php-annotations
+                .. code-block:: php-annotations
 
-        test
+                    test
 
-    .. code-block:: php-attributes
+                .. code-block:: php-attributes
 
-        test
+                    test
 
-    .. code-block:: yaml
+                .. code-block:: yaml
 
-        test
+                    test
 
-    .. code-block:: xml
+                .. code-block:: xml
 
-        test
+                    test
 
-    .. code-block:: php
+                .. code-block:: php
 
-        test
+                    test
 
-    .. code-block:: php-standalone
+                .. code-block:: php-standalone
 
-        test
-RST;
+                    test
+            RST;
 
         $valid2 = <<<'RST'
-.. configuration-block::
+            .. configuration-block::
 
-    .. code-block:: html
+                .. code-block:: html
 
-        test
+                    test
 
-    .. code-block:: php-symfony
+                .. code-block:: php-symfony
 
-        test
+                    test
 
-    .. code-block:: php-annotations
+                .. code-block:: php-annotations
 
-        test
+                    test
 
-    .. code-block:: php-attributes
+                .. code-block:: php-attributes
 
-        test
+                    test
 
-    .. code-block:: yaml
+                .. code-block:: yaml
 
-        test
+                    test
 
-    .. code-block:: xml
+                .. code-block:: xml
 
-        test
+                    test
 
-    .. code-block:: php
+                .. code-block:: php
 
-        test
+                    test
 
-    .. code-block:: php-standalone
+                .. code-block:: php-standalone
 
-        test
-RST;
+                    test
+            RST;
 
         $valid3 = <<<'RST'
-.. configuration-block::
+            .. configuration-block::
 
-    .. code-block:: php-symfony
+                .. code-block:: php-symfony
 
-        test
+                    test
 
-    .. code-block:: php-standalone
+                .. code-block:: php-standalone
 
-        test
-RST;
+                    test
+            RST;
 
         $invalid_but_valid_because_of_xliff = <<<'RST'
-.. configuration-block::
+            .. configuration-block::
 
-    .. code-block:: xml
+                .. code-block:: xml
 
-        <xliff version="1.2">test</xliff>
+                    <xliff version="1.2">test</xliff>
 
-    .. code-block:: php-annotations
+                .. code-block:: php-annotations
 
-        test
+                    test
 
-    .. code-block:: php-attributes
+                .. code-block:: php-attributes
 
-        test
+                    test
 
-    .. code-block:: yaml
+                .. code-block:: yaml
 
-        test
+                    test
 
-    .. code-block:: php
+                .. code-block:: php
 
-        test
-RST;
+                    test
+            RST;
 
         $valid_too_with_xliff = <<<'RST'
-.. configuration-block::
+            .. configuration-block::
 
-    .. code-block:: yaml
+                .. code-block:: yaml
 
-        test
+                    test
 
-    .. code-block:: xml
+                .. code-block:: xml
 
-        <xliff version="1.2">test</xliff>
+                    <xliff version="1.2">test</xliff>
 
-    .. code-block:: php
+                .. code-block:: php
 
-        test
-RST;
+                    test
+            RST;
 
         $valid_all_the_same = <<<'RST'
-.. configuration-block::
+            .. configuration-block::
 
-    .. code-block:: yaml
+                .. code-block:: yaml
 
-        # config/packages/fos_rest.yaml
+                    # config/packages/fos_rest.yaml
 
-        fos_rest:
-            param_fetcher_listener: true
-            body_listener:          true
-            format_listener:        true
-            view:
-                view_response_listener: force
-            body_converter:
-                enabled: true
-                validate: true
+                    fos_rest:
+                        param_fetcher_listener: true
+                        body_listener:          true
+                        format_listener:        true
+                        view:
+                            view_response_listener: force
+                        body_converter:
+                            enabled: true
+                            validate: true
 
-    .. code-block:: yaml
+                .. code-block:: yaml
 
-        # config/packages/sensio_framework_extra.yaml
+                    # config/packages/sensio_framework_extra.yaml
 
-        sensio_framework_extra:
-            view:    { annotations: false }
-            router:  { annotations: true }
-            request: { converters: true }
+                    sensio_framework_extra:
+                        view:    { annotations: false }
+                        router:  { annotations: true }
+                        request: { converters: true }
 
-    .. code-block:: yaml
+                .. code-block:: yaml
 
-        # config/packages/twig.yaml
+                    # config/packages/twig.yaml
 
-        twig:
-            exception_controller: 'FOS\RestBundle\Controller\ExceptionController::showAction'
-RST;
+                    twig:
+                        exception_controller: 'FOS\RestBundle\Controller\ExceptionController::showAction'
+            RST;
 
         $translationDebug = <<<'RST'
-.. configuration-block::
+            .. configuration-block::
 
-    .. code-block:: xml
+                .. code-block:: xml
 
-        <!-- translations/messages.fr.xlf -->
-        <?xml version="1.0"?>
-        <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-            <file source-language="en" datatype="plaintext" original="file.ext">
-                <body>
-                    <trans-unit id="1">
-                        <source>Symfony is great</source>
-                        <target>J'aime Symfony</target>
-                    </trans-unit>
-                </body>
-            </file>
-        </xliff>
+                    <!-- translations/messages.fr.xlf -->
+                    <?xml version="1.0"?>
+                    <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+                        <file source-language="en" datatype="plaintext" original="file.ext">
+                            <body>
+                                <trans-unit id="1">
+                                    <source>Symfony is great</source>
+                                    <target>J'aime Symfony</target>
+                                </trans-unit>
+                            </body>
+                        </file>
+                    </xliff>
 
-    .. code-block:: yaml
+                .. code-block:: yaml
 
-        # translations/messages.fr.yaml
-        Symfony is great: J'aime Symfony
+                    # translations/messages.fr.yaml
+                    Symfony is great: J'aime Symfony
 
-    .. code-block:: php
+                .. code-block:: php
 
-        // translations/messages.fr.php
-        return [
-            'Symfony is great' => 'J\'aime Symfony',
-        ];
-RST;
+                    // translations/messages.fr.php
+                    return [
+                        'Symfony is great' => 'J\'aime Symfony',
+                    ];
+            RST;
 
         yield 'valid 1' => [
             NullViolation::create(),
@@ -261,64 +261,64 @@ RST;
     public static function invalidProvider(): iterable
     {
         $invalid = <<<'RST'
-.. configuration-block::
+            .. configuration-block::
 
-    .. code-block:: yaml
+                .. code-block:: yaml
 
-        test
+                    test
 
-    .. code-block:: xml
+                .. code-block:: xml
 
-        test
+                    test
 
-    .. code-block:: php
+                .. code-block:: php
 
-        test
+                    test
 
-    .. code-block:: php-annotations
+                .. code-block:: php-annotations
 
-        test
-RST;
+                    test
+            RST;
 
         $invalid2 = <<<'RST'
-.. configuration-block::
+            .. configuration-block::
 
-    .. code-block:: html
+                .. code-block:: html
 
-        test
+                    test
 
-    .. code-block:: yaml
+                .. code-block:: yaml
 
-        test
+                    test
 
-    .. code-block:: xml
+                .. code-block:: xml
 
-        test
+                    test
 
-    .. code-block:: php-attributes
+                .. code-block:: php-attributes
 
-        test
+                    test
 
-    .. code-block:: php
+                .. code-block:: php
 
-        test
+                    test
 
-    .. code-block:: php-annotations
+                .. code-block:: php-annotations
 
-        test
-RST;
+                    test
+            RST;
 
         $invalid3 = <<<'RST'
-.. configuration-block::
+            .. configuration-block::
 
-    .. code-block:: php-standalone
+                .. code-block:: php-standalone
 
-        test
+                    test
 
-    .. code-block:: php-symfony
+                .. code-block:: php-symfony
 
-        test
-RST;
+                    test
+            RST;
 
         yield [
             Violation::from(

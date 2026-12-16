@@ -55,18 +55,18 @@ final class ConsoleFormatterTest extends UnitTestCase
         new ConsoleFormatter()->format($style, $analyzerResult, $analyzeDir, true);
 
         $expected = <<<'OUTPUT'
-docs/index.rst ✘
-    2: violation message
-   ->  dummy text
+            docs/index.rst ✘
+                2: violation message
+               ->  dummy text
 
-docs/tutorial/introduction_one.rst ✔
+            docs/tutorial/introduction_one.rst ✔
 
- [WARNING] Whitelisted regex "/foo/" was not matched.                           
+             [WARNING] Whitelisted regex "/foo/" was not matched.                           
 
- [WARNING] Found "1" invalid file!                                              
+             [WARNING] Found "1" invalid file!                                              
 
 
-OUTPUT;
+            OUTPUT;
 
         self::assertSame($expected, $bufferedOutput->fetch());
     }

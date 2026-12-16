@@ -70,22 +70,22 @@ final class MaxBlankLinesTest extends UnitTestCase
         ];
 
         $invalid = <<<'RST'
-Routing is a system for mapping the URL of incoming requests to the controller
-function that should be called to process the request. It both allows you
-to specify beautiful URLs and keeps the functionality of your application
-decoupled from those URLs. Routing is a bidirectional mechanism, meaning that it
-should also be used to generate URLs.
+            Routing is a system for mapping the URL of incoming requests to the controller
+            function that should be called to process the request. It both allows you
+            to specify beautiful URLs and keeps the functionality of your application
+            decoupled from those URLs. Routing is a bidirectional mechanism, meaning that it
+            should also be used to generate URLs.
 
-Keep Going!
------------
+            Keep Going!
+            -----------
 
 
 
-Routing, check! Now, uncover the power of :doc:`controllers </controller>`.
+            Routing, check! Now, uncover the power of :doc:`controllers </controller>`.
 
-Learn more about Routing
-------------------------
-RST;
+            Learn more about Routing
+            ------------------------
+            RST;
 
         yield [
             Violation::from(

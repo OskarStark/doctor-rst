@@ -41,10 +41,10 @@ final class IndentionTest extends UnitTestCase
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-Headline
+                Headline
 
-    Content
-RST
+                    Content
+                RST
                 , 2),
         ];
 
@@ -52,9 +52,9 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-Headline
-Content
-RST
+                Headline
+                Content
+                RST
                 , 1),
         ];
 
@@ -62,9 +62,9 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-Headline
+                Headline
 
-RST
+                RST
                 , 1),
         ];
 
@@ -77,10 +77,10 @@ RST
             ),
             4,
             new RstSample(<<<'RST'
-Headline
-========
-  Content
-RST
+                Headline
+                ========
+                  Content
+                RST
                 , 2),
         ];
 
@@ -93,11 +93,11 @@ RST
             ),
             4,
             new RstSample(<<<'RST'
-Headline
-========
+                Headline
+                ========
 
-  Content
-RST
+                  Content
+                RST
                 , 3),
         ];
 
@@ -105,28 +105,28 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-.. index::
-   single: Cache
+                .. index::
+                   single: Cache
 
-HTTP Cache
-==========
+                HTTP Cache
+                ==========
 
-The nature of rich web applications means that they're dynamic. No matter
-RST
+                The nature of rich web applications means that they're dynamic. No matter
+                RST
                 , 1),
         ];
 
         $php_comment_example = <<<'RST'
-Code here::
+            Code here::
 
-    final class MicroController extends Controller
-    {
-        /**
-         * @Route("/random/{limit}")
-         */
-        public function randomAction($limit)
-        {
-RST;
+                final class MicroController extends Controller
+                {
+                    /**
+                     * @Route("/random/{limit}")
+                     */
+                    public function randomAction($limit)
+                    {
+            RST;
 
         yield 'first line of the php comment' => [
             NullViolation::create(),
@@ -155,16 +155,16 @@ RST;
             ),
             4,
             new RstSample(<<<'RST'
-Code here::
+                Code here::
 
-    class User
-    {
-        /**
-        * @Assert\NotBlank
-        */
-        protected $name;
-    }
-RST
+                    class User
+                    {
+                        /**
+                        * @Assert\NotBlank
+                        */
+                        protected $name;
+                    }
+                RST
                 , 5),
         ];
 
@@ -172,17 +172,17 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-Code here::
+                Code here::
 
-    $types = $propertyInfo->getTypes($class, $property);
-    /*
-        Example Result
-        --------------
-        array(1) {
-            private $collectionValueType  => NULL
-        }
-    */
-RST
+                    $types = $propertyInfo->getTypes($class, $property);
+                    /*
+                        Example Result
+                        --------------
+                        array(1) {
+                            private $collectionValueType  => NULL
+                        }
+                    */
+                RST
                 , 4),
         ];
 
@@ -190,17 +190,17 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-Code here::
+                Code here::
 
-    $types = $propertyInfo->getTypes($class, $property);
-    /*
-        Example Result
-        --------------
-        array(1) {
-            private $collectionValueType  => NULL
-        }
-    */
-RST
+                    $types = $propertyInfo->getTypes($class, $property);
+                    /*
+                        Example Result
+                        --------------
+                        array(1) {
+                            private $collectionValueType  => NULL
+                        }
+                    */
+                RST
                 , 9),
         ];
 
@@ -208,19 +208,19 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-Code here::
+                Code here::
 
-    public function onKernelController(FilterControllerEvent $event)
-    {
-        $controller = $event->getController();
+                    public function onKernelController(FilterControllerEvent $event)
+                    {
+                        $controller = $event->getController();
 
-        /*
-         * $controller passed can be either a class or a Closure.
-         * This is not usual in Symfony but it may happen.
-         * If it is a class, it comes in array format
-         */
-        if (true !== false) {
-RST
+                        /*
+                         * $controller passed can be either a class or a Closure.
+                         * This is not usual in Symfony but it may happen.
+                         * If it is a class, it comes in array format
+                         */
+                        if (true !== false) {
+                RST
                 , 7),
         ];
 
@@ -228,18 +228,18 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-#. At the beginning of the request, the Firewall checks the firewall map
-   to see if any firewall should be active for this URL;
-RST),
+                #. At the beginning of the request, the Firewall checks the firewall map
+                   to see if any firewall should be active for this URL;
+                RST),
         ];
 
         yield 'list item (#) second line' => [
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-#. At the beginning of the request, the Firewall checks the firewall map
-   to see if any firewall should be active for this URL;
-RST
+                #. At the beginning of the request, the Firewall checks the firewall map
+                   to see if any firewall should be active for this URL;
+                RST
                 , 1),
         ];
 
@@ -247,18 +247,18 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-* At the beginning of the request, the Firewall checks the firewall map
-  to see if any firewall should be active for this URL;
-RST),
+                * At the beginning of the request, the Firewall checks the firewall map
+                  to see if any firewall should be active for this URL;
+                RST),
         ];
 
         yield 'list item (*) second line' => [
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-* At the beginning of the request, the Firewall checks the firewall map
-  to see if any firewall should be active for this URL;
-RST
+                * At the beginning of the request, the Firewall checks the firewall map
+                  to see if any firewall should be active for this URL;
+                RST
                 , 1),
         ];
 
@@ -266,18 +266,18 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-.. I am a comment
-   and have a second line.
-RST),
+                .. I am a comment
+                   and have a second line.
+                RST),
         ];
 
         yield 'comment (rst) second line' => [
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-.. I am a comment
-   and have a second line.
-RST
+                .. I am a comment
+                   and have a second line.
+                RST
                 , 1),
         ];
 
@@ -285,27 +285,27 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-  ├─ app.php
-RST),
+                  ├─ app.php
+                RST),
         ];
 
         yield 'special char "└─"' => [
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-  └─ ...
-RST),
+                  └─ ...
+                RST),
         ];
 
         yield 'twig multiline comment' => [
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-.. code-block:: twig
+                .. code-block:: twig
 
-    {# if the controller is associated with a route, use the path() or
-        url() functions to generate the URI used by render() #}
-RST
+                    {# if the controller is associated with a route, use the path() or
+                        url() functions to generate the URI used by render() #}
+                RST
                 , 3),
         ];
 
@@ -313,13 +313,13 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-Info here:
+                Info here:
 
-    .. code-block:: twig
+                    .. code-block:: twig
 
-        {# if the controller is associated with a route, use the path() or
-            url() functions to generate the URI used by render() #}
-RST
+                        {# if the controller is associated with a route, use the path() or
+                            url() functions to generate the URI used by render() #}
+                RST
                 , 5),
         ];
 
@@ -327,19 +327,19 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-.. code-block:: xml
+                .. code-block:: xml
 
-    <services>
-        <!-- ... -->
+                    <services>
+                        <!-- ... -->
 
-        <!-- overrides the public setting of the parent service -->
-        <service id="AppBundle\Repository\DoctrineUserRepository"
-            parent="AppBundle\Repository\BaseDoctrineRepository"
-            public="false"
-        >
-            <!-- appends the '@app.username_checker' argument to the parent
-                 argument list -->
-RST
+                        <!-- overrides the public setting of the parent service -->
+                        <service id="AppBundle\Repository\DoctrineUserRepository"
+                            parent="AppBundle\Repository\BaseDoctrineRepository"
+                            public="false"
+                        >
+                            <!-- appends the '@app.username_checker' argument to the parent
+                                 argument list -->
+                RST
                 , 11),
         ];
 
@@ -347,26 +347,26 @@ RST
             NullViolation::create(),
             4,
             new RstSample(<<<'RST'
-.. code-block:: yaml
+                .. code-block:: yaml
 
-    # ...
-    folders:
-        - map: ~/projects
-          to: /home/vagrant/projects
-RST
+                    # ...
+                    folders:
+                        - map: ~/projects
+                          to: /home/vagrant/projects
+                RST
                 , 5),
         ];
 
         $simple_table_example = <<<'RST'
-=================  =====================================================================================
-Value              Recommended situation
-=================  =====================================================================================
-``max[total]=0``   Recommended for actively maintained projects with robust/no dependencies
-``max[direct]=0``  Recommended for projects with dependencies that fail to keep up with new deprecations
-``max[self]=0``    Recommended for libraries that use the deprecation system themselves
-                   and cannot afford to use one of the modes above
-=================  =====================================================================================
-RST;
+            =================  =====================================================================================
+            Value              Recommended situation
+            =================  =====================================================================================
+            ``max[total]=0``   Recommended for actively maintained projects with robust/no dependencies
+            ``max[direct]=0``  Recommended for projects with dependencies that fail to keep up with new deprecations
+            ``max[self]=0``    Recommended for libraries that use the deprecation system themselves
+                               and cannot afford to use one of the modes above
+            =================  =====================================================================================
+            RST;
 
         yield 'simple table cell' => [
             NullViolation::create(),
@@ -389,10 +389,10 @@ RST;
             ),
             4,
             new RstSample(<<<'RST'
-Headline
-========
-  Content
-RST
+                Headline
+                ========
+                  Content
+                RST
                 , 2),
         ];
     }
@@ -412,52 +412,52 @@ RST
         yield [
             true,
             new RstSample(<<<'RST'
-<!-- appends the '@app.username_checker' argument to the parent
-     argument list -->
-RST),
+                <!-- appends the '@app.username_checker' argument to the parent
+                     argument list -->
+                RST),
         ];
 
         yield [
             true,
             new RstSample(<<<'RST'
-<!-- appends the '@app.username_checker' argument to the parent
-     argument list -->
-RST
+                <!-- appends the '@app.username_checker' argument to the parent
+                     argument list -->
+                RST
                 , 1),
         ];
 
         yield [
             false,
             new RstSample(<<<'RST'
-<!-- appends the '@app.username_checker' argument to the parent -->
-RST),
+                <!-- appends the '@app.username_checker' argument to the parent -->
+                RST),
         ];
 
         yield [
             false,
             new RstSample(<<<'RST'
-<!-- call a method on the specified factory service -->
-<factory service="AppBundle\Email\NewsletterManagerFactory"
-    method="createNewsletterManager"
-/>
-RST
+                <!-- call a method on the specified factory service -->
+                <factory service="AppBundle\Email\NewsletterManagerFactory"
+                    method="createNewsletterManager"
+                />
+                RST
                 , 2),
         ];
 
         yield [
             false,
             new RstSample(<<<'RST'
-<monolog:config>
-    <!--
-    500 errors are logged at the critical level,
-    to also log 400 level errors (but not 404's):
-    action-level="error"
-    And add this child inside this monolog:handler
-    <monolog:excluded-404>^/</monolog:excluded-404>
-    -->
-    <monolog:handler
-        name="main"
-RST
+                <monolog:config>
+                    <!--
+                    500 errors are logged at the critical level,
+                    to also log 400 level errors (but not 404's):
+                    action-level="error"
+                    And add this child inside this monolog:handler
+                    <monolog:excluded-404>^/</monolog:excluded-404>
+                    -->
+                    <monolog:handler
+                        name="main"
+                RST
                 , 9),
         ];
 
@@ -479,25 +479,25 @@ RST
         yield [
             true,
             new RstSample(<<<'RST'
-{# appends the '@app.username_checker' argument to the parent
-   argument list #}
-RST),
+                {# appends the '@app.username_checker' argument to the parent
+                   argument list #}
+                RST),
         ];
 
         yield [
             true,
             new RstSample(<<<'RST'
-{# appends the '@app.username_checker' argument to the parent
-   argument list #}
-RST
+                {# appends the '@app.username_checker' argument to the parent
+                   argument list #}
+                RST
                 , 1),
         ];
 
         yield [
             false,
             new RstSample(<<<'RST'
-{# appends the '@app.username_checker' argument to the parent #}
-RST),
+                {# appends the '@app.username_checker' argument to the parent #}
+                RST),
         ];
 
         yield [false, new RstSample('foo bar')];

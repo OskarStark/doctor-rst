@@ -58,10 +58,10 @@ final class NoEmptyDirectiveTest extends UnitTestCase
             yield \sprintf('%s with content', $directive) => [
                 NullViolation::create(),
                 new RstSample(\sprintf(<<<'RST'
-%s
+                    %s
 
-    This is content.
-RST, $directive)),
+                        This is content.
+                    RST, $directive)),
             ];
         }
 
@@ -107,9 +107,9 @@ RST, $directive)),
                     $directive,
                 ),
                 new RstSample(\sprintf(<<<'RST'
-%s
+                    %s
 
-RST, $directive)),
+                    RST, $directive)),
             ];
         }
 
@@ -122,19 +122,19 @@ RST, $directive)),
                 '.. note::',
             ),
             new RstSample(<<<'RST'
-.. note::
+                .. note::
 
 
-RST),
+                RST),
         ];
 
         yield 'indented note with content' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-    .. note::
+                    .. note::
 
-        This is an indented note.
-RST),
+                        This is an indented note.
+                RST),
         ];
     }
 }

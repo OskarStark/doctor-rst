@@ -52,85 +52,85 @@ final class ListTraitTest extends UnitTestCase
         yield [
             false,
             new RstSample(<<<'RST'
-I am just a cool text!
-RST),
+                I am just a cool text!
+                RST),
         ];
 
         $list_1 = <<<'RST'
-#. Line 1
-   Line 2
-RST;
+            #. Line 1
+               Line 2
+            RST;
 
         yield 'first line (#)' => [true, new RstSample($list_1)];
         yield 'second line (#)' => [true, new RstSample($list_1, 1)];
 
         $list_2 = <<<'RST'
-* Line 1
-  Line 2
-RST;
+            * Line 1
+              Line 2
+            RST;
 
         yield 'first line (*)' => [true, new RstSample($list_2)];
         yield 'second line (*)' => [true, new RstSample($list_2, 1)];
 
         $list_3 = <<<'RST'
-A) Line 1
-   Line 2
-RST;
+            A) Line 1
+               Line 2
+            RST;
 
         yield 'first line (alpha uppercase)' => [true, new RstSample($list_3)];
         yield 'second line (alpha uppercase)' => [true, new RstSample($list_3, 1)];
 
         $list_4 = <<<'RST'
-- Line 1
-  Line 2
-RST;
+            - Line 1
+              Line 2
+            RST;
 
         yield 'first line (dash)' => [true, new RstSample($list_4)];
         yield 'second line (dash)' => [true, new RstSample($list_4, 1)];
 
         $list_5 = <<<'RST'
-1. Line 1
-   Line 2
-RST;
+            1. Line 1
+               Line 2
+            RST;
 
         yield 'first line (numeric with dot)' => [true, new RstSample($list_5)];
         yield 'second line (numeric with dot)' => [true, new RstSample($list_5, 1)];
 
         $list_6 = <<<'RST'
-1.) Line 1
-    Line 2
-RST;
+            1.) Line 1
+                Line 2
+            RST;
 
         yield 'first line (numeric with dot + parenthesis)' => [true, new RstSample($list_6)];
         yield 'second line (numeric  with dot + parenthesis)' => [true, new RstSample($list_6, 1)];
 
         $list_7 = <<<'RST'
-a) Line 1
-   Line 2
-RST;
+            a) Line 1
+               Line 2
+            RST;
 
         yield 'first line (alpha lowercase)' => [true, new RstSample($list_7)];
         yield 'second line (alpha lowercase)' => [true, new RstSample($list_7, 1)];
 
         $list_8 = <<<'RST'
-1) Line 1
-   Line 2
-RST;
+            1) Line 1
+               Line 2
+            RST;
 
         yield 'first line (numeric + parenthesis)' => [true, new RstSample($list_8)];
         yield 'second line (numeric + parenthesis)' => [true, new RstSample($list_8, 1)];
 
         yield 'not list item' => [false, new RstSample(<<<'RST'
-Code here::
+            Code here::
 
-    class User
-    {
-        /**
-        * @Assert\NotBlank
-        */
-        protected $name;
-    }
-RST
+                class User
+                {
+                    /**
+                    * @Assert\NotBlank
+                    */
+                    protected $name;
+                }
+            RST
             , 5),
         ];
     }
@@ -151,9 +151,9 @@ RST
     public static function isPartOfFootnoteProvider(): iterable
     {
         $footnote = <<<'RST'
-.. [1] Line 1
-       Line 2
-RST;
+            .. [1] Line 1
+                   Line 2
+            RST;
 
         yield 'first line (footnote)' => [true, new RstSample($footnote)];
         yield 'second line (footnote)' => [true, new RstSample($footnote, 1)];
@@ -175,9 +175,9 @@ RST;
     public static function isPartOfRstCommentProvider(): iterable
     {
         $rst_comment = <<<'RST'
-.. Line 1
-   Line 2
-RST;
+            .. Line 1
+               Line 2
+            RST;
 
         yield 'first line (rst comment)' => [true, new RstSample($rst_comment)];
         yield 'second line (rst comment)' => [true, new RstSample($rst_comment, 1)];
@@ -199,25 +199,25 @@ RST;
     public static function isPartOfLineNumberAnnotationProvider(): iterable
     {
         $line_number_annotation = <<<'RST'
-Line 15
-   Text
-RST;
+            Line 15
+               Text
+            RST;
 
         yield 'first line (line number annotation)' => [true, new RstSample($line_number_annotation)];
         yield 'second line (line number annotation)' => [true, new RstSample($line_number_annotation, 1)];
 
         $line_number_annotation_from_to = <<<'RST'
-Line 15-16
-   Text
-RST;
+            Line 15-16
+               Text
+            RST;
 
         yield 'first line (line number annotation + from/to)' => [true, new RstSample($line_number_annotation_from_to)];
         yield 'second line (line number annotation + from/to)' => [true, new RstSample($line_number_annotation_from_to, 1)];
 
         $line_number_annotation_from_to_spaces = <<<'RST'
-Line 15 - 16
-   Text
-RST;
+            Line 15 - 16
+               Text
+            RST;
 
         yield 'first line (line number annotation + from/to) 2' => [true, new RstSample($line_number_annotation_from_to_spaces)];
         yield 'second line (line number annotation + from/to) 2' => [true, new RstSample($line_number_annotation_from_to_spaces, 1)];

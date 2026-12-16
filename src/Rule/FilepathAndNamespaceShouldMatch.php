@@ -26,17 +26,17 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 #[Description('Ensures the namespace in a PHP code block matches the filepath.')]
 #[InvalidExample(<<<'RST'
-.. code-block:: php
+    .. code-block:: php
 
-    // src/Acme/FooBundle/Entity/User.php
-    namespace Acme\WrongBundle\Entity;
-RST)]
+        // src/Acme/FooBundle/Entity/User.php
+        namespace Acme\WrongBundle\Entity;
+    RST)]
 #[ValidExample(<<<'RST'
-.. code-block:: php
+    .. code-block:: php
 
-    // src/Acme/FooBundle/Entity/User.php
-    namespace Acme\FooBundle\Entity;
-RST)]
+        // src/Acme/FooBundle/Entity/User.php
+        namespace Acme\FooBundle\Entity;
+    RST)]
 final class FilepathAndNamespaceShouldMatch extends AbstractRule implements Configurable, LineContentRule
 {
     /**

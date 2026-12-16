@@ -27,19 +27,19 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 #[Description('Make sure configured syntax elements are not used alone on a line, prefer the full declaration.')]
 #[InvalidExample(<<<'RST'
-The following example shows the usage:
+    The following example shows the usage:
 
-::
+    ::
 
-    $uuidFactory = new UuidFactory();
-RST)]
+        $uuidFactory = new UuidFactory();
+    RST)]
 #[ValidExample(<<<'RST'
-The following example shows the usage:
+    The following example shows the usage:
 
-.. code-block:: php
+    .. code-block:: php
 
-    $uuidFactory = new UuidFactory();
-RST)]
+        $uuidFactory = new UuidFactory();
+    RST)]
 final class NoStandaloneSyntaxElement extends AbstractRule implements Configurable, LineContentRule
 {
     use DirectiveTrait;

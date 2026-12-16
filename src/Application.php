@@ -56,7 +56,7 @@ class Application extends BaseApplication
     {
         $container = new ContainerBuilder();
 
-        $fileLoader = new PhpFileLoader($container, new FileLocator(\dirname(__DIR__).'/config/'));
+        $fileLoader = new PhpFileLoader($container, new FileLocator(__DIR__.'/../config/'));
         $fileLoader->load('services.php');
 
         if (false === $input->hasParameterOption('--no-cache')) {

@@ -128,14 +128,14 @@ final class PhpHelperTest extends UnitTestCase
     public static function isPartOfDocBlockProvider(): iterable
     {
         $valid = <<<'RST'
-class User
-{
-    /**
-     * @Assert\NotBlank
-     */
-    protected $name;
-}
-RST;
+            class User
+            {
+                /**
+                 * @Assert\NotBlank
+                 */
+                protected $name;
+            }
+            RST;
 
         yield 'first line' => [true, new RstSample($valid, 2)];
         yield 'second line' => [true, new RstSample($valid, 3)];
@@ -159,11 +159,11 @@ RST;
     public static function isPartOfMultilineCommentProvider(): iterable
     {
         $valid = <<<'RST'
-    /*
-     * this is a nice variable!
-     */
-    $var = 'foo';
-RST;
+                /*
+                 * this is a nice variable!
+                 */
+                $var = 'foo';
+            RST;
 
         yield 'first line' => [true, new RstSample($valid, 0)];
         yield 'second line' => [true, new RstSample($valid, 1)];
@@ -171,11 +171,11 @@ RST;
         yield 'not part of multiline comment' => [false, new RstSample($valid, 3)];
 
         $valid = <<<'RST'
-    /*
-        Example Result
-    */
-    $var = 'foo';
-RST;
+                /*
+                    Example Result
+                */
+                $var = 'foo';
+            RST;
 
         yield 'no asterisk - first line' => [true, new RstSample($valid, 0)];
         yield 'no asterisk - second line' => [true, new RstSample($valid, 1)];

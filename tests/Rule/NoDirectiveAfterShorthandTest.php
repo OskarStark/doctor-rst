@@ -41,24 +41,24 @@ final class NoDirectiveAfterShorthandTest extends UnitTestCase
     public static function validProvider(): iterable
     {
         $valid2 = <<<'RST'
-This is a sentence::
+            This is a sentence::
 
-    test
+                test
 
-.. code-block:: php
+            .. code-block:: php
 
-    test
-RST;
+                test
+            RST;
 
         $valid3 = <<<'RST'
-::
+            ::
 
-    test
+                test
 
-.. code-block:: php
+            .. code-block:: php
 
-    test
-RST;
+                test
+            RST;
 
         yield 'valid' => [
             NullViolation::create(),
@@ -82,16 +82,16 @@ RST;
     public static function invalidProvider(): iterable
     {
         $invalid = <<<'RST'
-This is a sentence::
+            This is a sentence::
 
-    .. configuration-block::
-RST;
+                .. configuration-block::
+            RST;
 
         $invalid2 = <<<'RST'
-::
+            ::
 
-    .. configuration-block::
-RST;
+                .. configuration-block::
+            RST;
 
         yield [
             Violation::from(
