@@ -147,26 +147,26 @@ final class DirectiveTraitTest extends UnitTestCase
             3,
             RstParser::DIRECTIVE_CODE_BLOCK,
             new RstSample(<<<'MULTIPLE'
-You can use the special ``SYMFONY_REQUIRE`` environment variable together
-with Symfony Flex to install a specific Symfony version:
+                You can use the special ``SYMFONY_REQUIRE`` environment variable together
+                with Symfony Flex to install a specific Symfony version:
 
-.. code-block:: bash
+                .. code-block:: bash
 
-    # this requires Symfony 5.x for all Symfony packages
-    export SYMFONY_REQUIRE=5.*
-    # alternatively you can run this command to update composer.json config
-    # composer config extra.symfony.require "5.*"
+                    # this requires Symfony 5.x for all Symfony packages
+                    export SYMFONY_REQUIRE=5.*
+                    # alternatively you can run this command to update composer.json config
+                    # composer config extra.symfony.require "5.*"
 
-    # install Symfony Flex in the CI environment
-    composer global config --no-plugins allow-plugins.symfony/flex true
-    composer global require --no-progress --no-scripts --no-plugins symfony/flex
+                    # install Symfony Flex in the CI environment
+                    composer global config --no-plugins allow-plugins.symfony/flex true
+                    composer global require --no-progress --no-scripts --no-plugins symfony/flex
 
-    # install the dependencies (using --prefer-dist and --no-progress is
-    # recommended to have a better output and faster download time)
-    composer update --prefer-dist --no-progress
+                    # install the dependencies (using --prefer-dist and --no-progress is
+                    # recommended to have a better output and faster download time)
+                    composer update --prefer-dist --no-progress
 
-New paragraph...
-MULTIPLE, 11),
+                New paragraph...
+                MULTIPLE, 11),
         ];
     }
 
@@ -262,8 +262,8 @@ MULTIPLE, 11),
     public static function inProvider(): iterable
     {
         $no_code_block = <<<'RST'
-I am just a cool text!
-RST;
+            I am just a cool text!
+            RST;
 
         yield [
             false,
@@ -272,10 +272,10 @@ RST;
         ];
 
         $in_code_block = <<<'RST'
-.. code-block:: php
+            .. code-block:: php
 
-    // I am just a cool text!
-RST;
+                // I am just a cool text!
+            RST;
 
         yield [
             true,
@@ -298,12 +298,12 @@ RST;
         ];
 
         $in_nested_yaml = <<<'RST'
-.. code-block:: yaml
+            .. code-block:: yaml
 
-    framework:
-        messenger:
-            transports: ~
-RST;
+                framework:
+                    messenger:
+                        transports: ~
+            RST;
 
         yield [
             true,
@@ -312,18 +312,18 @@ RST;
         ];
 
         $list_item_with_code_block = <<<'RST'
-.. code-block:: text
+            .. code-block:: text
 
-    I am some output
+                I am some output
 
-#. Install Flex:
+            #. Install Flex:
 
-   .. code-block:: terminal
+               .. code-block:: terminal
 
-       $ composer require symfony/flex
+                   $ composer require symfony/flex
 
-   I am just a cool text!
-RST;
+               I am just a cool text!
+            RST;
 
         yield [
             true,
@@ -338,19 +338,19 @@ RST;
         ];
 
         $definition_with_code_block = <<<'RST'
-.. code-block:: text
+            .. code-block:: text
 
-    I am some output
+                I am some output
 
-``consumer``
-    Typically set via an environment variable:
+            ``consumer``
+                Typically set via an environment variable:
 
-    .. code-block:: yaml
+                .. code-block:: yaml
 
-        consumer: '%env(MESSENGER_CONSUMER_NAME)%'
+                    consumer: '%env(MESSENGER_CONSUMER_NAME)%'
 
-    I am just a cool text!
-RST;
+                I am just a cool text!
+            RST;
 
         yield [
             false,
@@ -362,306 +362,306 @@ RST;
             false,
             new RstSample(<<<'RST'
 
-.. _env-var-processors:
+                .. _env-var-processors:
 
-Environment Variable Processors
-===============================
-RST
+                Environment Variable Processors
+                ===============================
+                RST
                 , 1),
             RstParser::DIRECTIVE_CODE_BLOCK,
             [RstParser::CODE_BLOCK_YAML],
         ];
 
         $invalid = <<<'RST'
-Coding Standards
-================
+            Coding Standards
+            ================
 
-Symfony code is contributed by thousands of developers around the world. To make
-every piece of code look and feel familiar, Symfony defines some coding standards
-that all contributions must follow.
+            Symfony code is contributed by thousands of developers around the world. To make
+            every piece of code look and feel familiar, Symfony defines some coding standards
+            that all contributions must follow.
 
-These Symfony coding standards are based on the `PSR-1`_, `PSR-2`_ and `PSR-4`_
-standards, so you may already know most of them.
+            These Symfony coding standards are based on the `PSR-1`_, `PSR-2`_ and `PSR-4`_
+            standards, so you may already know most of them.
 
-Making your Code Follow the Coding Standards
---------------------------------------------
+            Making your Code Follow the Coding Standards
+            --------------------------------------------
 
-Instead of reviewing your code manually, Symfony makes it simple to ensure that
-your contributed code matches the expected code syntax. First, install the
-`PHP CS Fixer tool`_ and then, run this command to fix any problem:
+            Instead of reviewing your code manually, Symfony makes it simple to ensure that
+            your contributed code matches the expected code syntax. First, install the
+            `PHP CS Fixer tool`_ and then, run this command to fix any problem:
 
-.. code-block:: terminal
+            .. code-block:: terminal
 
-    $ cd your-project/
-    $ php php-cs-fixer.phar fix -v
+                $ cd your-project/
+                $ php php-cs-fixer.phar fix -v
 
-If you forget to run this command and make a pull request with any syntax issue,
-our automated tools will warn you about that and will provide the solution.
+            If you forget to run this command and make a pull request with any syntax issue,
+            our automated tools will warn you about that and will provide the solution.
 
-Symfony Coding Standards in Detail
-----------------------------------
+            Symfony Coding Standards in Detail
+            ----------------------------------
 
-If you want to learn about the Symfony coding standards in detail, here's a
-short example containing most features described below::
+            If you want to learn about the Symfony coding standards in detail, here's a
+            short example containing most features described below::
 
-    /*
-     * This file is part of the Symfony package.
-     *
-     * (c) Fabien Potencier <fabien@symfony.com>
-     *
-     * For the full copyright and license information, please view the LICENSE
-     * file that was distributed with this source code.
-     */
+                /*
+                 * This file is part of the Symfony package.
+                 *
+                 * (c) Fabien Potencier <fabien@symfony.com>
+                 *
+                 * For the full copyright and license information, please view the LICENSE
+                 * file that was distributed with this source code.
+                 */
 
-    namespace Acme;
+                namespace Acme;
 
-    /**
-     * Coding standards demonstration.
-     */
-    class FooBar
-    {
-        const SOME_CONST = 42;
+                /**
+                 * Coding standards demonstration.
+                 */
+                class FooBar
+                {
+                    const SOME_CONST = 42;
 
-        /**
-         * @var string
-         */
-        private $fooBar;
+                    /**
+                     * @var string
+                     */
+                    private $fooBar;
 
-        /**
-         * @param string $dummy Some argument description
-         */
-        public function __construct($dummy)
-        {
-            $this->fooBar = $this->transformText($dummy);
-        }
+                    /**
+                     * @param string $dummy Some argument description
+                     */
+                    public function __construct($dummy)
+                    {
+                        $this->fooBar = $this->transformText($dummy);
+                    }
 
-        /**
-         * @return string
-         *
-         * @deprecated
-         */
-        public function someDeprecatedMethod()
-        {
-            @trigger_error(sprintf('The %s() method is deprecated since version 2.8 and will be removed in 3.0. Use Acme\Baz::someMethod() instead.', __METHOD__), E_USER_DEPRECATED);
+                    /**
+                     * @return string
+                     *
+                     * @deprecated
+                     */
+                    public function someDeprecatedMethod()
+                    {
+                        @trigger_error(sprintf('The %s() method is deprecated since version 2.8 and will be removed in 3.0. Use Acme\Baz::someMethod() instead.', __METHOD__), E_USER_DEPRECATED);
 
-            return Baz::someMethod();
-        }
+                        return Baz::someMethod();
+                    }
 
-        /**
-         * Transforms the input given as first argument.
-         *
-         * @param bool|string $dummy   Some argument description
-         * @param array       $options An options collection to be used within the transformation
-         *
-         * @return string|null The transformed input
-         *
-         * @throws \RuntimeException When an invalid option is provided
-         */
-        private function transformText($dummy, array $options = [])
-        {
-            $defaultOptions = [
-                'some_default' => 'values',
-                'another_default' => 'more values',
-            ];
+                    /**
+                     * Transforms the input given as first argument.
+                     *
+                     * @param bool|string $dummy   Some argument description
+                     * @param array       $options An options collection to be used within the transformation
+                     *
+                     * @return string|null The transformed input
+                     *
+                     * @throws \RuntimeException When an invalid option is provided
+                     */
+                    private function transformText($dummy, array $options = [])
+                    {
+                        $defaultOptions = [
+                            'some_default' => 'values',
+                            'another_default' => 'more values',
+                        ];
 
-            foreach ($options as $option) {
-                if (!in_array($option, $defaultOptions)) {
-                    throw new \RuntimeException(sprintf('Unrecognized option "%s"', $option));
+                        foreach ($options as $option) {
+                            if (!in_array($option, $defaultOptions)) {
+                                throw new \RuntimeException(sprintf('Unrecognized option "%s"', $option));
+                            }
+                        }
+
+                        $mergedOptions = array_merge(
+                            $defaultOptions,
+                            $options
+                        );
+
+                        if (true === $dummy) {
+                            return null;
+                        }
+
+                        if ('string' === $dummy) {
+                            if ('values' === $mergedOptions['some_default']) {
+                                return substr($dummy, 0, 5);
+                            }
+
+                            return ucwords($dummy);
+                        }
+                    }
+
+                    /**
+                     * Performs some basic check for a given value.
+                     *
+                     * @param mixed $value     Some value to check against
+                     * @param bool  $theSwitch Some switch to control the method's flow
+                     *
+                     * @return bool|void The resultant check if $theSwitch isn't false, void otherwise
+                     */
+                    private function reverseBoolean($value = null, $theSwitch = false)
+                    {
+                        if (!$theSwitch) {
+                            return;
+                        }
+
+                        return !$value;
+                    }
                 }
-            }
 
-            $mergedOptions = array_merge(
-                $defaultOptions,
-                $options
-            );
+            Structure
+            ~~~~~~~~~
 
-            if (true === $dummy) {
-                return null;
-            }
+            * Add a single space after each comma delimiter;
 
-            if ('string' === $dummy) {
-                if ('values' === $mergedOptions['some_default']) {
-                    return substr($dummy, 0, 5);
-                }
+            * Add a single space around binary operators (``==``, ``&&``, ...), with
+              the exception of the concatenation (``.``) operator;
 
-                return ucwords($dummy);
-            }
-        }
+            * Place unary operators (``!``, ``--``, ...) adjacent to the affected variable;
 
-        /**
-         * Performs some basic check for a given value.
-         *
-         * @param mixed $value     Some value to check against
-         * @param bool  $theSwitch Some switch to control the method's flow
-         *
-         * @return bool|void The resultant check if $theSwitch isn't false, void otherwise
-         */
-        private function reverseBoolean($value = null, $theSwitch = false)
-        {
-            if (!$theSwitch) {
-                return;
-            }
+            * Always use `identical comparison`_ unless you need type juggling;
 
-            return !$value;
-        }
-    }
+            * Use `Yoda conditions`_ when checking a variable against an expression to avoid
+              an accidental assignment inside the condition statement (this applies to ``==``,
+              ``!=``, ``===``, and ``!==``);
 
-Structure
-~~~~~~~~~
+            * Add a comma after each array item in a multi-line array, even after the
+              last one;
 
-* Add a single space after each comma delimiter;
+            * Add a blank line before ``return`` statements, unless the return is alone
+              inside a statement-group (like an ``if`` statement);
 
-* Add a single space around binary operators (``==``, ``&&``, ...), with
-  the exception of the concatenation (``.``) operator;
+            * Use ``return null;`` when a function explicitly returns ``null`` values and
+              use ``return;`` when the function returns ``void`` values;
 
-* Place unary operators (``!``, ``--``, ...) adjacent to the affected variable;
+            * Use braces to indicate control structure body regardless of the number of
+              statements it contains;
 
-* Always use `identical comparison`_ unless you need type juggling;
+            * Define one class per file - this does not apply to private helper classes
+              that are not intended to be instantiated from the outside and thus are not
+              concerned by the `PSR-0`_ and `PSR-4`_ autoload standards;
 
-* Use `Yoda conditions`_ when checking a variable against an expression to avoid
-  an accidental assignment inside the condition statement (this applies to ``==``,
-  ``!=``, ``===``, and ``!==``);
+            * Declare the class inheritance and all the implemented interfaces on the same
+              line as the class name;
 
-* Add a comma after each array item in a multi-line array, even after the
-  last one;
+            * Declare class properties before methods;
 
-* Add a blank line before ``return`` statements, unless the return is alone
-  inside a statement-group (like an ``if`` statement);
+            * Declare public methods first, then protected ones and finally private ones.
+              The exceptions to this rule are the class constructor and the ``setUp()`` and
+              ``tearDown()`` methods of PHPUnit tests, which must always be the first methods
+              to increase readability;
 
-* Use ``return null;`` when a function explicitly returns ``null`` values and
-  use ``return;`` when the function returns ``void`` values;
+            * Declare all the arguments on the same line as the method/function name, no
+              matter how many arguments there are;
 
-* Use braces to indicate control structure body regardless of the number of
-  statements it contains;
+            * Use parentheses when instantiating classes regardless of the number of
+              arguments the constructor has;
 
-* Define one class per file - this does not apply to private helper classes
-  that are not intended to be instantiated from the outside and thus are not
-  concerned by the `PSR-0`_ and `PSR-4`_ autoload standards;
+            * Exception and error message strings must be concatenated using :phpfunction:`sprintf`;
 
-* Declare the class inheritance and all the implemented interfaces on the same
-  line as the class name;
+            * Calls to :phpfunction:`trigger_error` with type ``E_USER_DEPRECATED`` must be
+              switched to opt-in via ``@`` operator.
+              Read more at :ref:`contributing-code-conventions-deprecations`;
 
-* Declare class properties before methods;
+            * Do not use ``else``, ``elseif``, ``break`` after ``if`` and ``case`` conditions
+              which return or throw something;
 
-* Declare public methods first, then protected ones and finally private ones.
-  The exceptions to this rule are the class constructor and the ``setUp()`` and
-  ``tearDown()`` methods of PHPUnit tests, which must always be the first methods
-  to increase readability;
+            * Do not use spaces around ``[`` offset accessor and before ``]`` offset accessor;
 
-* Declare all the arguments on the same line as the method/function name, no
-  matter how many arguments there are;
+            * Add a ``use`` statement for every class that is not part of the global namespace;
 
-* Use parentheses when instantiating classes regardless of the number of
-  arguments the constructor has;
+            * When PHPDoc tags like ``@param`` or ``@return`` include ``null`` and other
+              types, always place ``null`` at the end of the list of types.
 
-* Exception and error message strings must be concatenated using :phpfunction:`sprintf`;
+            Naming Conventions
+            ~~~~~~~~~~~~~~~~~~
 
-* Calls to :phpfunction:`trigger_error` with type ``E_USER_DEPRECATED`` must be
-  switched to opt-in via ``@`` operator.
-  Read more at :ref:`contributing-code-conventions-deprecations`;
+            * Use `camelCase`_ for PHP variables, function and method names, arguments
+              (e.g. ``$acceptableContentTypes``, ``hasSession()``);
 
-* Do not use ``else``, ``elseif``, ``break`` after ``if`` and ``case`` conditions
-  which return or throw something;
+            * Use `snake_case`_ for configuration parameters and Twig template variables
+              (e.g. ``framework.csrf_protection``, ``http_status_code``);
 
-* Do not use spaces around ``[`` offset accessor and before ``]`` offset accessor;
+            * Use namespaces for all PHP classes and `UpperCamelCase`_ for their names (e.g.
+              ``ConsoleLogger``);
 
-* Add a ``use`` statement for every class that is not part of the global namespace;
+            * Prefix all abstract classes with ``Abstract`` except PHPUnit ``*TestCase``.
+              Please note some early Symfony classes do not follow this convention and
+              have not been renamed for backward compatibility reasons. However all new
+              abstract classes must follow this naming convention;
 
-* When PHPDoc tags like ``@param`` or ``@return`` include ``null`` and other
-  types, always place ``null`` at the end of the list of types.
+            * Suffix interfaces with ``Interface``;
 
-Naming Conventions
-~~~~~~~~~~~~~~~~~~
+            * Suffix traits with ``Trait``;
 
-* Use `camelCase`_ for PHP variables, function and method names, arguments
-  (e.g. ``$acceptableContentTypes``, ``hasSession()``);
+            * Suffix exceptions with ``Exception``;
 
-* Use `snake_case`_ for configuration parameters and Twig template variables
-  (e.g. ``framework.csrf_protection``, ``http_status_code``);
+            * Use UpperCamelCase for naming PHP files (e.g. ``EnvVarProcessor.php``) and
+              snake case for naming Twig templates and web assets (``section_layout.html.twig``,
+              ``index.scss``);
 
-* Use namespaces for all PHP classes and `UpperCamelCase`_ for their names (e.g.
-  ``ConsoleLogger``);
+            * For type-hinting in PHPDocs and casting, use ``bool`` (instead of ``boolean``
+              or ``Boolean``), ``int`` (instead of ``integer``), ``float`` (instead of
+              ``double`` or ``real``);
 
-* Prefix all abstract classes with ``Abstract`` except PHPUnit ``*TestCase``.
-  Please note some early Symfony classes do not follow this convention and
-  have not been renamed for backward compatibility reasons. However all new
-  abstract classes must follow this naming convention;
+            * Don't forget to look at the more verbose :doc:`conventions` document for
+              more subjective naming considerations.
 
-* Suffix interfaces with ``Interface``;
+            .. _service-naming-conventions:
 
-* Suffix traits with ``Trait``;
+            Service Naming Conventions
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* Suffix exceptions with ``Exception``;
+            * A service name must be the same as the fully qualified class name (FQCN) of
+              its class (e.g. ``App\EventSubscriber\UserSubscriber``);
 
-* Use UpperCamelCase for naming PHP files (e.g. ``EnvVarProcessor.php``) and
-  snake case for naming Twig templates and web assets (``section_layout.html.twig``,
-  ``index.scss``);
+            * If there are multiple services for the same class, use the FQCN for the main
+              service and use lowercased and underscored names for the rest of services.
+              Optionally divide them in groups separated with dots (e.g.
+              ``something.service_name``, ``fos_user.something.service_name``);
 
-* For type-hinting in PHPDocs and casting, use ``bool`` (instead of ``boolean``
-  or ``Boolean``), ``int`` (instead of ``integer``), ``float`` (instead of
-  ``double`` or ``real``);
+            * Use lowercase letters for parameter names (except when referring
+              to environment variables with the ``%env(VARIABLE_NAME)%`` syntax);
 
-* Don't forget to look at the more verbose :doc:`conventions` document for
-  more subjective naming considerations.
+            * Add class aliases for public services (e.g. alias ``Symfony\Component\Something\ClassName``
+              to ``something.service_name``).
 
-.. _service-naming-conventions:
+            Documentation
+            ~~~~~~~~~~~~~
 
-Service Naming Conventions
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+            * Add PHPDoc blocks for all classes, methods, and functions (though you may
+              be asked to remove PHPDoc that do not add value);
 
-* A service name must be the same as the fully qualified class name (FQCN) of
-  its class (e.g. ``App\EventSubscriber\UserSubscriber``);
+            * Group annotations together so that annotations of the same type immediately
+              follow each other, and annotations of a different type are separated by a
+              single blank line;
 
-* If there are multiple services for the same class, use the FQCN for the main
-  service and use lowercased and underscored names for the rest of services.
-  Optionally divide them in groups separated with dots (e.g.
-  ``something.service_name``, ``fos_user.something.service_name``);
+            * Omit the ``@return`` tag if the method does not return anything;
 
-* Use lowercase letters for parameter names (except when referring
-  to environment variables with the ``%env(VARIABLE_NAME)%`` syntax);
+            * The ``@package`` and ``@subpackage`` annotations are not used;
 
-* Add class aliases for public services (e.g. alias ``Symfony\Component\Something\ClassName``
-  to ``something.service_name``).
+            * Don't inline PHPDoc blocks, even when they contain just one tag (e.g. don't
+              put ``/** {@inheritdoc} */`` in a single line);
 
-Documentation
-~~~~~~~~~~~~~
+            * When adding a new class or when making significant changes to an existing class,
+              an ``@author`` tag with personal contact information may be added, or expanded.
+              Please note it is possible to have the personal contact information updated or
+              removed per request to the doc:`core team </contributing/code/core_team>`.
 
-* Add PHPDoc blocks for all classes, methods, and functions (though you may
-  be asked to remove PHPDoc that do not add value);
+            License
+            ~~~~~~~
 
-* Group annotations together so that annotations of the same type immediately
-  follow each other, and annotations of a different type are separated by a
-  single blank line;
+            * Symfony is released under the MIT license, and the license block has to be
+              present at the top of every PHP file, before the namespace.
 
-* Omit the ``@return`` tag if the method does not return anything;
-
-* The ``@package`` and ``@subpackage`` annotations are not used;
-
-* Don't inline PHPDoc blocks, even when they contain just one tag (e.g. don't
-  put ``/** {@inheritdoc} */`` in a single line);
-
-* When adding a new class or when making significant changes to an existing class,
-  an ``@author`` tag with personal contact information may be added, or expanded.
-  Please note it is possible to have the personal contact information updated or
-  removed per request to the doc:`core team </contributing/code/core_team>`.
-
-License
-~~~~~~~
-
-* Symfony is released under the MIT license, and the license block has to be
-  present at the top of every PHP file, before the namespace.
-
-.. _`PHP CS Fixer tool`: http://cs.sensiolabs.org/
-.. _`PSR-0`: https://www.php-fig.org/psr/psr-0/
-.. _`PSR-1`: https://www.php-fig.org/psr/psr-1/
-.. _`PSR-2`: https://www.php-fig.org/psr/psr-2/
-.. _`PSR-4`: https://www.php-fig.org/psr/psr-4/
-.. _`identical comparison`: https://php.net/manual/en/language.operators.comparison.php
-.. _`Yoda conditions`: https://en.wikipedia.org/wiki/Yoda_conditions
-.. _`camelCase`: https://en.wikipedia.org/wiki/Camel_case
-.. _`UpperCamelCase`: https://en.wikipedia.org/wiki/Camel_case
-.. _`snake_case`: https://en.wikipedia.org/wiki/Snake_case
-RST;
+            .. _`PHP CS Fixer tool`: http://cs.sensiolabs.org/
+            .. _`PSR-0`: https://www.php-fig.org/psr/psr-0/
+            .. _`PSR-1`: https://www.php-fig.org/psr/psr-1/
+            .. _`PSR-2`: https://www.php-fig.org/psr/psr-2/
+            .. _`PSR-4`: https://www.php-fig.org/psr/psr-4/
+            .. _`identical comparison`: https://php.net/manual/en/language.operators.comparison.php
+            .. _`Yoda conditions`: https://en.wikipedia.org/wiki/Yoda_conditions
+            .. _`camelCase`: https://en.wikipedia.org/wiki/Camel_case
+            .. _`UpperCamelCase`: https://en.wikipedia.org/wiki/Camel_case
+            .. _`snake_case`: https://en.wikipedia.org/wiki/Snake_case
+            RST;
 
         yield [
             false,
@@ -752,10 +752,10 @@ RST;
         yield [
             false,
             new RstSample(<<<'RST'
-.. code-block:: php
+                .. code-block:: php
 
-    // I am just a cool text!
-RST
+                    // I am just a cool text!
+                RST
                 , 2),
             RstParser::DIRECTIVE_CODE_BLOCK,
         ];
@@ -763,12 +763,12 @@ RST
         yield [
             true,
             new RstSample(<<<'RST'
-.. code-block:: php
+                .. code-block:: php
 
-    // I am just a cool text!
+                    // I am just a cool text!
 
-.. code-block:: yaml
-RST
+                .. code-block:: yaml
+                RST
                 , 4),
             RstParser::DIRECTIVE_CODE_BLOCK,
             [RstParser::CODE_BLOCK_PHP],
@@ -777,12 +777,12 @@ RST
         yield [
             true,
             new RstSample(<<<'RST'
-.. code-block:: php
+                .. code-block:: php
 
-    // I am just a cool text!
+                    // I am just a cool text!
 
-.. code-block:: yaml
-RST
+                .. code-block:: yaml
+                RST
                 , 4),
             RstParser::DIRECTIVE_CODE_BLOCK,
         ];
@@ -790,14 +790,14 @@ RST
         yield [
             true,
             new RstSample(<<<'RST'
-.. configuration-block::
+                .. configuration-block::
 
-    .. code-block: yaml
+                    .. code-block: yaml
 
-        // I am just a cool text!
+                        // I am just a cool text!
 
-.. code-block:: php
-RST
+                .. code-block:: php
+                RST
                 , 6),
             RstParser::DIRECTIVE_CONFIGURATION_BLOCK,
         ];

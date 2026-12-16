@@ -69,9 +69,7 @@ final class Line
 
     public function isHeadline(): bool
     {
-        if (null === $this->headline) {
-            $this->headline = [] !== $this->raw->match('/^([\=]+|[\~]+|[\*]+|[\-]+|[\.]+|[\^]+)$/');
-        }
+        $this->headline ??= [] !== $this->raw->match('/^([\=]+|[\~]+|[\*]+|[\-]+|[\.]+|[\^]+)$/');
 
         return $this->headline;
     }

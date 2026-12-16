@@ -97,231 +97,231 @@ final class OrderedUseStatementsTest extends UnitTestCase
         }
 
         $valid_with_trait = <<<'RST'
-In addition, the Console component provides a PHP trait called ``LockableTrait``
-that adds two convenient methods to lock and release commands::
+            In addition, the Console component provides a PHP trait called ``LockableTrait``
+            that adds two convenient methods to lock and release commands::
 
-    // ...
-    use Symfony\Component\Console\Command\Command;
-    use Symfony\Component\Console\Command\LockableTrait;
-    use Symfony\Component\Console\Input\InputInterface;
-    use Symfony\Component\Console\Output\OutputInterface;
+                // ...
+                use Symfony\Component\Console\Command\Command;
+                use Symfony\Component\Console\Command\LockableTrait;
+                use Symfony\Component\Console\Input\InputInterface;
+                use Symfony\Component\Console\Output\OutputInterface;
 
-    class UpdateContentsCommand extends Command
-    {
-        use LockableTrait;
-RST;
+                class UpdateContentsCommand extends Command
+                {
+                    use LockableTrait;
+            RST;
 
         $valid_with_two_code_examples_in_one_block = <<<'RST'
-    .. code-block:: php
+                .. code-block:: php
 
-        // src/AppBundle/Entity/Address.php
-        namespace AppBundle\Entity;
+                    // src/AppBundle/Entity/Address.php
+                    namespace AppBundle\Entity;
 
-        use Symfony\Component\Validator\Constraints as Assert;
-        use Symfony\Component\Validator\Mapping\ClassMetadata;
+                    use Symfony\Component\Validator\Constraints as Assert;
+                    use Symfony\Component\Validator\Mapping\ClassMetadata;
 
-        class Address
-        {
-            protected $street;
-            protected $zipCode;
+                    class Address
+                    {
+                        protected $street;
+                        protected $zipCode;
 
-            public static function loadValidatorMetadata(ClassMetadata $metadata)
-            {
-                $metadata->addPropertyConstraint('street', new Assert\NotBlank());
-                $metadata->addPropertyConstraint('zipCode', new Assert\NotBlank());
-                $metadata->addPropertyConstraint('zipCode', new Assert\Length(["max" => 5]));
-            }
-        }
+                        public static function loadValidatorMetadata(ClassMetadata $metadata)
+                        {
+                            $metadata->addPropertyConstraint('street', new Assert\NotBlank());
+                            $metadata->addPropertyConstraint('zipCode', new Assert\NotBlank());
+                            $metadata->addPropertyConstraint('zipCode', new Assert\Length(["max" => 5]));
+                        }
+                    }
 
-        // src/AppBundle/Entity/Author.php
-        namespace AppBundle\Entity;
+                    // src/AppBundle/Entity/Author.php
+                    namespace AppBundle\Entity;
 
-        use Symfony\Component\Validator\Constraints as Assert;
-        use Symfony\Component\Validator\Mapping\ClassMetadata;
+                    use Symfony\Component\Validator\Constraints as Assert;
+                    use Symfony\Component\Validator\Mapping\ClassMetadata;
 
-        class Author
-        {
-            protected $firstName;
-            protected $lastName;
-            protected $address;
+                    class Author
+                    {
+                        protected $firstName;
+                        protected $lastName;
+                        protected $address;
 
-            public static function loadValidatorMetadata(ClassMetadata $metadata)
-            {
-                $metadata->addPropertyConstraint('firstName', new Assert\NotBlank());
-                $metadata->addPropertyConstraint('firstName', new Assert\Length(["min" => 4]));
-                $metadata->addPropertyConstraint('lastName', new Assert\NotBlank());
-            }
-        }
-RST;
+                        public static function loadValidatorMetadata(ClassMetadata $metadata)
+                        {
+                            $metadata->addPropertyConstraint('firstName', new Assert\NotBlank());
+                            $metadata->addPropertyConstraint('firstName', new Assert\Length(["min" => 4]));
+                            $metadata->addPropertyConstraint('lastName', new Assert\NotBlank());
+                        }
+                    }
+            RST;
 
         $valid_with_nsort = <<<'RST'
-.. code-block:: php
+            .. code-block:: php
 
-    use AppBundle\EventListener\SearchIndexer;
-    use AppBundle\EventListener\SearchIndexer2;
-    use AppBundle\EventListener\SearchIndexerSubscriber;
-RST;
+                use AppBundle\EventListener\SearchIndexer;
+                use AppBundle\EventListener\SearchIndexer2;
+                use AppBundle\EventListener\SearchIndexerSubscriber;
+            RST;
 
         $valid_with_use_statement_in_comment = <<<'RST'
-a ``postPersist()`` method, which will be called when the event is dispatched::
+            a ``postPersist()`` method, which will be called when the event is dispatched::
 
-    // src/AppBundle/EventListener/SearchIndexer.php
-    namespace AppBundle\EventListener;
+                // src/AppBundle/EventListener/SearchIndexer.php
+                namespace AppBundle\EventListener;
 
-    use AppBundle\Entity\Product;
-    // for Doctrine < 2.4: use Doctrine\ORM\Event\LifecycleEventArgs;
-    use Doctrine\Common\Persistence\Event\LifecycleEventArgs;
+                use AppBundle\Entity\Product;
+                // for Doctrine < 2.4: use Doctrine\ORM\Event\LifecycleEventArgs;
+                use Doctrine\Common\Persistence\Event\LifecycleEventArgs;
 
-    class SearchIndexer
-RST;
+                class SearchIndexer
+            RST;
 
         $valid_without_class_but_variable_in_between = <<<'RST'
-Instead of loading each file manually, you'll only have to register the
-generated class map with, for example, the
-:class:`Symfony\\Component\\ClassLoader\\MapClassLoader`::
+            Instead of loading each file manually, you'll only have to register the
+            generated class map with, for example, the
+            :class:`Symfony\\Component\\ClassLoader\\MapClassLoader`::
 
-    use Symfony\Component\ClassLoader\MapClassLoader;
+                use Symfony\Component\ClassLoader\MapClassLoader;
 
-    $mapping = include __DIR__.'/class_map.php';
-    $loader = new MapClassLoader($mapping);
-    $loader->register();
+                $mapping = include __DIR__.'/class_map.php';
+                $loader = new MapClassLoader($mapping);
+                $loader->register();
 
-    // you can now use the classes:
-    use Acme\Foo;
+                // you can now use the classes:
+                use Acme\Foo;
 
-    $foo = new Foo();
+                $foo = new Foo();
 
-    // ...
-RST;
+                // ...
+            RST;
 
         $valid_with_uppercase = <<<'RST'
-for that::
+            for that::
 
-    // src/AppBundle/Form/Type/LocationType.php
-    namespace AppBundle\Form\Type;
+                // src/AppBundle/Form/Type/LocationType.php
+                namespace AppBundle\Form\Type;
 
-    use Symfony\Component\Form\AbstractType;
-    use Symfony\Component\Form\Extension\Core\Type\TextareaType;
-    use Symfony\Component\Form\Extension\Core\Type\TextType;
-    use Symfony\Component\Form\FormBuilderInterface;
-    use Symfony\Component\OptionsResolver\OptionsResolver;
+                use Symfony\Component\Form\AbstractType;
+                use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+                use Symfony\Component\Form\Extension\Core\Type\TextType;
+                use Symfony\Component\Form\FormBuilderInterface;
+                use Symfony\Component\OptionsResolver\OptionsResolver;
 
-    class LocationType extends AbstractType
-RST;
+                class LocationType extends AbstractType
+            RST;
 
         $valid2 = <<<'RST'
-the user::
+            the user::
 
-    use Symfony\Component\HttpFoundation\RequestMatcher;
-    use Symfony\Component\Security\Http\Firewall\ExceptionListener;
-    use Symfony\Component\Security\Http\FirewallMap;
+                use Symfony\Component\HttpFoundation\RequestMatcher;
+                use Symfony\Component\Security\Http\Firewall\ExceptionListener;
+                use Symfony\Component\Security\Http\FirewallMap;
 
-    $firewallMap = new FirewallMap();
-RST;
+                $firewallMap = new FirewallMap();
+            RST;
 
         $valid_in_trait_definition = <<<'RST'
-This  allows you to create helper traits like RouterAware, LoggerAware, etc...
-and compose your services with them::
+            This  allows you to create helper traits like RouterAware, LoggerAware, etc...
+            and compose your services with them::
 
-    // src/Service/LoggerAware.php
-    namespace App\Service;
+                // src/Service/LoggerAware.php
+                namespace App\Service;
 
-    use Psr\Log\LoggerInterface;
+                use Psr\Log\LoggerInterface;
 
-    trait LoggerAware
-    {
-        private function logger(): LoggerInterface
-        {
-            return $this->container->get(__CLASS__.'::'.__FUNCTION__);
-        }
-    }
+                trait LoggerAware
+                {
+                    private function logger(): LoggerInterface
+                    {
+                        return $this->container->get(__CLASS__.'::'.__FUNCTION__);
+                    }
+                }
 
-    // src/Service/RouterAware.php
-    namespace App\Service;
+                // src/Service/RouterAware.php
+                namespace App\Service;
 
-    use Symfony\Component\Routing\RouterInterface;
+                use Symfony\Component\Routing\RouterInterface;
 
-    trait RouterAware
-    {
-        private function router(): RouterInterface
-        {
-            return $this->container->get(__CLASS__.'::'.__FUNCTION__);
-        }
-    }
+                trait RouterAware
+                {
+                    private function router(): RouterInterface
+                    {
+                        return $this->container->get(__CLASS__.'::'.__FUNCTION__);
+                    }
+                }
 
-    // src/Service/MyService.php
-    namespace App\Service;
+                // src/Service/MyService.php
+                namespace App\Service;
 
-    use Symfony\Component\DependencyInjection\ServiceSubscriberInterface;
-    use Symfony\Component\DependencyInjection\ServiceSubscriberTrait;
+                use Symfony\Component\DependencyInjection\ServiceSubscriberInterface;
+                use Symfony\Component\DependencyInjection\ServiceSubscriberTrait;
 
-    class MyService implements ServiceSubscriberInterface
-    {
-        use ServiceSubscriberTrait, LoggerAware, RouterAware;
+                class MyService implements ServiceSubscriberInterface
+                {
+                    use ServiceSubscriberTrait, LoggerAware, RouterAware;
 
-        public function doSomething()
-        {
-            // $this->router() ...
-            // $this->logger() ...
-        }
-    }
-RST;
+                    public function doSomething()
+                    {
+                        // $this->router() ...
+                        // $this->logger() ...
+                    }
+                }
+            RST;
 
         $valid_with_function = <<<'RST'
-for that::
+            for that::
 
-    use Symfony\Component\Form\AbstractType;
-    use function Symfony\foo;
-RST;
+                use Symfony\Component\Form\AbstractType;
+                use function Symfony\foo;
+            RST;
 
         $valid3 = <<<'RST'
-and storage::
+            and storage::
 
-    // src/Security/NormalizedUserBadge.php
-    namespace App\Security;
+                // src/Security/NormalizedUserBadge.php
+                namespace App\Security;
 
-    use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
-    use function Symfony\Component\String\u;
+                use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
+                use function Symfony\Component\String\u;
 
-    final class NormalizedUserBadge extends UserBadge
-    {
-        public function __construct(string $identifier)
-        {
-            $callback = static fn (string $identifier): string => u($identifier)->normalize(UnicodeString::NFKC)->ascii()->lower()->toString();
+                final class NormalizedUserBadge extends UserBadge
+                {
+                    public function __construct(string $identifier)
+                    {
+                        $callback = static fn (string $identifier): string => u($identifier)->normalize(UnicodeString::NFKC)->ascii()->lower()->toString();
 
-            parent::__construct($identifier, null, $callback);
-        }
-    }
+                        parent::__construct($identifier, null, $callback);
+                    }
+                }
 
-::
+            ::
 
-    // src/Security/PasswordAuthenticator.php
-    namespace App\Security;
+                // src/Security/PasswordAuthenticator.php
+                namespace App\Security;
 
-    final class PasswordAuthenticator extends AbstractLoginFormAuthenticator
-    {
-        // simplified for brevity
-        public function authenticate(Request $request): Passport
-        {
-            $username = (string) $request->request->get('username', '');
-            $password = (string) $request->request->get('password', '');
+                final class PasswordAuthenticator extends AbstractLoginFormAuthenticator
+                {
+                    // simplified for brevity
+                    public function authenticate(Request $request): Passport
+                    {
+                        $username = (string) $request->request->get('username', '');
+                        $password = (string) $request->request->get('password', '');
 
-            $request->getSession()
-                ->set(SecurityRequestAttributes::LAST_USERNAME, $username);
+                        $request->getSession()
+                            ->set(SecurityRequestAttributes::LAST_USERNAME, $username);
 
-            return new Passport(
-                new NormalizedUserBadge($username),
-                new PasswordCredentials($password),
-                [
-                    // all other useful badges
-                ]
-            );
-        }
-    }
+                        return new Passport(
+                            new NormalizedUserBadge($username),
+                            new PasswordCredentials($password),
+                            [
+                                // all other useful badges
+                            ]
+                        );
+                    }
+                }
 
-User Credential
-~~~~~~~~~~~~~~~
-RST;
+            User Credential
+            ~~~~~~~~~~~~~~~
+            RST;
 
         yield 'valid with trait' => [
             NullViolation::create(),

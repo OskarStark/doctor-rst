@@ -99,32 +99,32 @@ final class NoDuplicateUseStatementsTest extends UnitTestCase
         }
 
         $valid_with_two_code_examples_in_one_block = <<<'RST'
-.. code-block:: php
+            .. code-block:: php
 
-    // src/Repository/DoctrineUserRepository.php
-    namespace App\Repository;
+                // src/Repository/DoctrineUserRepository.php
+                namespace App\Repository;
 
-    use App\Repository\BaseDoctrineRepository;
+                use App\Repository\BaseDoctrineRepository;
 
-    // ...
-    class DoctrineUserRepository extends BaseDoctrineRepository
-    {
-        // ...
-    }
+                // ...
+                class DoctrineUserRepository extends BaseDoctrineRepository
+                {
+                    // ...
+                }
 
-    // src/Repository/DoctrinePostRepository.php
-    namespace App\Repository;
+                // src/Repository/DoctrinePostRepository.php
+                namespace App\Repository;
 
-    use App\Repository\BaseDoctrineRepository;
+                use App\Repository\BaseDoctrineRepository;
 
-    // ...
-    class DoctrinePostRepository extends BaseDoctrineRepository
-    {
-        // ...
-    }
+                // ...
+                class DoctrinePostRepository extends BaseDoctrineRepository
+                {
+                    // ...
+                }
 
-The service container allows you to extend parent services in order to
-RST;
+            The service container allows you to extend parent services in order to
+            RST;
 
         yield 'valid without class but variable in between' => [
             NullViolation::create(),

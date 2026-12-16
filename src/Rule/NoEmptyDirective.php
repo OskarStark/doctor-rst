@@ -26,15 +26,15 @@ use App\Value\ViolationInterface;
 
 #[Description('Ensure a directive is not empty.')]
 #[InvalidExample(<<<'RST'
-.. note::
-
-This is a note.
-RST)]
-#[ValidExample(<<<'RST'
-.. note::
+    .. note::
 
     This is a note.
-RST)]
+    RST)]
+#[ValidExample(<<<'RST'
+    .. note::
+
+        This is a note.
+    RST)]
 final class NoEmptyDirective extends AbstractRule implements LineContentRule
 {
     use DirectiveTrait;

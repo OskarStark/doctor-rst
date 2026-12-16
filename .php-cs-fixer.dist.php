@@ -19,13 +19,13 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestDox;
 
 $header = <<<'HEADER'
-This file is part of DOCtor-RST.
+    This file is part of DOCtor-RST.
 
-(c) Oskar Stark <oskarstark@googlemail.com>
+    (c) Oskar Stark <oskarstark@googlemail.com>
 
-For the full copyright and license information, please view the LICENSE
-file that was distributed with this source code.
-HEADER;
+    For the full copyright and license information, please view the LICENSE
+    file that was distributed with this source code.
+    HEADER;
 
 $customRules = [
     'general_phpdoc_annotation_remove' => [

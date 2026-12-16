@@ -73,11 +73,11 @@ final class BlankLineBeforeDirectiveTest extends UnitTestCase
         yield 'valid short php directive' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-Headline
+                Headline
 
-This is cool php
-code::
-RST
+                This is cool php
+                code::
+                RST
                 , 3),
         ];
 

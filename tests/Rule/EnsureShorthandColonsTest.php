@@ -43,10 +43,10 @@ final class EnsureShorthandColonsTest extends UnitTestCase
         yield 'valid_shorthand_with_code_block' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-use it as follows::
+                use it as follows::
 
-    $uuidFactory = new UuidFactory();
-RST),
+                    $uuidFactory = new UuidFactory();
+                RST),
         ];
 
         // Invalid: line with : followed by code block (missing ::)
@@ -58,20 +58,20 @@ RST),
                 'use it as follows:',
             ),
             new RstSample(<<<'RST'
-use it as follows:
+                use it as follows:
 
-    $uuidFactory = new UuidFactory();
-RST),
+                    $uuidFactory = new UuidFactory();
+                RST),
         ];
 
         // Valid: line with : not followed by indented block
         yield 'valid_colon_without_indented_block' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-This is a sentence:
+                This is a sentence:
 
-This is not indented.
-RST),
+                This is not indented.
+                RST),
         ];
 
         // Valid: blank line
@@ -126,9 +126,9 @@ RST),
         yield 'valid_colon_followed_by_content' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-This is a sentence:
-Not indented, direct continuation.
-RST),
+                This is a sentence:
+                Not indented, direct continuation.
+                RST),
         ];
 
         // Valid: colon at end of file
@@ -146,12 +146,12 @@ RST),
                 'Here is an example:',
             ),
             new RstSample(<<<'RST'
-Here is an example:
+                Here is an example:
 
-    class Foo
-    {
-    }
-RST),
+                    class Foo
+                    {
+                    }
+                RST),
         ];
 
         // Valid: inside YAML code block
@@ -169,23 +169,23 @@ RST),
         yield 'valid_followed_by_directive' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-Consider the following:
+                Consider the following:
 
-    .. note::
+                    .. note::
 
-        This is a note.
-RST),
+                        This is a note.
+                RST),
         ];
 
         // Valid: multiple blank lines before indented content with ::
         yield 'valid_multiple_blank_lines' => [
             NullViolation::create(),
             new RstSample(<<<'RST'
-Here is an example::
+                Here is an example::
 
 
-    $foo = 'bar';
-RST),
+                    $foo = 'bar';
+                RST),
         ];
     }
 }
